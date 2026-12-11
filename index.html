@@ -1,0 +1,3657 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070508" />
+  <meta name="description" content="点亮一棵会变成土星环的暖金微粒圣诞树，听一首赵雷《我记得》。" />
+
+  <!-- Open Graph & WeChat Share Card -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://stayhear0722-dev.github.io/warm-hearth-christmas/" />
+  <meta property="og:title" content="Merry Christmas · 万家灯火" />
+  <meta property="og:description" content="冬夜微光，拆开一份会变成土星环与黑胶唱片的圣诞小礼。" />
+  <meta property="og:image" content="https://stayhear0722-dev.github.io/warm-hearth-christmas/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Merry Christmas · 万家灯火" />
+  <meta name="twitter:description" content="冬夜微光，拆开一份会变成土星环与黑胶唱片的圣诞小礼。" />
+  <meta name="twitter:image" content="https://stayhear0722-dev.github.io/warm-hearth-christmas/og-cover.png" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23170e0b' stroke='%23e8c78e' stroke-width='2'/%3E%3Cpath d='M16 6l2.2 7.8L26 16l-7.8 2.2L16 26l-2.2-7.8L6 16l7.8-2.2z' fill='%23fbf3e6'/%3E%3C/svg%3E" />
+  <title>Merry Christmas · 万家灯火</title>
+
+  <style>
+    @font-face {
+      font-family: 'Cormorant Garamond';
+      src: url('./fonts/cormorant-400.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Cormorant Garamond';
+      src: url('./fonts/cormorant-400-italic.woff2') format('woff2');
+      font-weight: 400;
+      font-style: italic;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Cormorant Garamond';
+      src: url('./fonts/cormorant-500.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Cormorant Garamond';
+      src: url('./fonts/cormorant-600.woff2') format('woff2');
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    /* Magic UI inspired animated border-beam angle custom property */
+    @property --beam-angle {
+      syntax: '<angle>';
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    :root {
+      /* Semantic Palette — Warm Hearth & Amber Vinyl (never neutral gray) */
+      --bg-zenith: #070508;
+      --bg-horizon: #170e0b;
+      --surface-pill: #130b09;
+      --surface-pill-hover: #1c110e;
+      --surface-sheet: #140c0a;
+      --surface-control: rgba(255, 236, 202, 0.05);
+
+      /* High-Contrast Warm Typography Tokens (all >= 4.5:1 on #0c0709) */
+      --ink-ivory: #fbf3e6;
+      --ink-champagne: #eccb92;
+      --ink-sand: #d8c3a5;
+      --ink-muted: #c6af92;
+
+      /* Disciplined 6-Step Type Scale (Ant Design inspired) */
+      --fs-xs: 12px;
+      --fs-sm: 14px;
+      --fs-md: 16px;
+      --fs-lg: 20px;
+      --fs-xl: 24px;
+      --fs-2xl: 32px;
+
+      /* Hairline Borders & Focus Tokens */
+      --border-gold: rgba(240, 200, 128, 0.36);
+      --border-gold-subtle: rgba(240, 200, 128, 0.20);
+      --focus-ring: #f2d298;
+
+      /* Depth & Unified 3-Tier Motion Duration Tokens */
+      --shadow-sheet: 0 24px 64px rgba(3, 1, 2, 0.78);
+      --shadow-pill: 0 10px 28px rgba(4, 2, 2, 0.56);
+      --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+      --dur-fast: 0.20s;
+      --dur-mid: 0.36s;
+      --dur-slow: 0.56s;
+
+      /* Typography Families */
+      --serif-display: 'Cormorant Garamond', 'Songti SC', 'STSong', 'Noto Serif SC', 'Source Han Serif SC', Georgia, serif;
+      --serif-cn: 'Songti SC', 'STSong', 'Noto Serif SC', 'Source Han Serif SC', 'Cormorant Garamond', Georgia, serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Browser Surface Theming (Impeccable Craft Floor) */
+    ::selection {
+      background: rgba(236, 203, 146, 0.28);
+      color: var(--ink-ivory);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 3px;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-zenith);
+      color: var(--ink-ivory);
+      font-family: var(--serif-cn);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      touch-action: none;
+      user-select: none;
+    }
+
+    #stage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+    }
+
+    /* Subtle nostalgic folk-film vignette */
+    .film-vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      background: radial-gradient(ellipse 88% 72% at 50% 44%, rgba(0, 0, 0, 0) 50%, rgba(5, 3, 5, 0.48) 100%);
+    }
+
+    /* ============================================================
+     * Top-Right Discreet Music Toggle (44x44 accessible touch target)
+     * ============================================================ */
+    .music-btn {
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 0px) + 14px);
+      right: 14px;
+      z-index: 24;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border-gold);
+      background: var(--surface-pill);
+      color: var(--ink-champagne);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform var(--dur-fast) var(--ease-out-expo), border-color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+    }
+    .music-btn:hover {
+      background: var(--surface-pill-hover);
+      border-color: rgba(246, 212, 148, 0.56);
+    }
+    .music-btn:active {
+      transform: scale(0.95);
+    }
+    .music-btn.is-playing {
+      border-color: rgba(246, 212, 148, 0.62);
+    }
+    .music-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    /* Minimalist 3-bar soundwave animation when playing */
+    .music-btn .bar {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+    }
+    .music-btn.is-playing .bar-1 {
+      animation: barBreath 1.15s ease-in-out infinite;
+    }
+    .music-btn.is-playing .bar-2 {
+      animation: barBreath 0.92s ease-in-out 0.22s infinite;
+    }
+    .music-btn.is-playing .bar-3 {
+      animation: barBreath 1.28s ease-in-out 0.45s infinite;
+    }
+    @keyframes barBreath {
+      0%, 100% { transform: scaleY(0.42); opacity: 0.72; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+
+    /* ============================================================
+     * Header: Strictly NO eyebrow/kicker above h1, NO gradient text
+     * ============================================================ */
+    .hero-header {
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 0px) + 30px);
+      left: 0;
+      right: 0;
+      z-index: 10;
+      text-align: center;
+      pointer-events: none;
+      padding: 0 64px;
+      transition: top var(--dur-slow) var(--ease-out-expo), opacity var(--dur-slow) ease;
+    }
+    .hero-title {
+      font-family: var(--serif-display);
+      font-weight: 400;
+      font-size: var(--fs-2xl);
+      line-height: 1.12;
+      letter-spacing: 0.05em;
+      color: var(--ink-ivory);
+      text-shadow: 0 2px 18px rgba(4, 2, 3, 0.85);
+      text-wrap: balance;
+    }
+    .hero-subtitle {
+      margin-top: 8px;
+      font-family: var(--serif-cn);
+      font-weight: 400;
+      font-size: var(--fs-sm);
+      line-height: 1.5;
+      letter-spacing: 0.14em;
+      color: var(--ink-sand);
+      text-shadow: 0 1px 10px rgba(4, 2, 3, 0.92);
+      transition: opacity var(--dur-mid) ease, transform var(--dur-mid) var(--ease-out-expo), filter var(--dur-mid) ease;
+    }
+    .hero-subtitle.is-blur-enter {
+      animation: blurFadeIn 0.46s var(--ease-out-expo) both;
+    }
+    body[data-stage="tree"] .hero-header,
+    body[data-stage="planet"] .hero-header {
+      top: calc(env(safe-area-inset-top, 0px) + 20px);
+    }
+    body[data-stage="tree"] .hero-title,
+    body[data-stage="planet"] .hero-title {
+      font-size: var(--fs-2xl);
+    }
+    body[data-stage="tree"] .hero-subtitle,
+    body[data-stage="planet"] .hero-subtitle {
+      margin-top: 6px;
+      font-size: var(--fs-sm);
+      letter-spacing: 0.16em;
+    }
+
+    /* ============================================================
+     * Magic UI Traveling Gold Border-Beam Primary Pill Button
+     * ============================================================ */
+    .beam-pill {
+      position: relative;
+      pointer-events: auto;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 10px 24px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background:
+        linear-gradient(var(--surface-pill), var(--surface-pill)) padding-box,
+        conic-gradient(
+          from var(--beam-angle),
+          rgba(236, 198, 126, 0.24) 0deg,
+          rgba(236, 198, 126, 0.24) 292deg,
+          rgba(255, 240, 206, 0.88) 332deg,
+          rgba(236, 198, 126, 0.24) 360deg
+        ) border-box;
+      color: var(--ink-ivory);
+      font-family: var(--serif-cn);
+      font-size: var(--fs-sm);
+      letter-spacing: 0.16em;
+      cursor: pointer;
+      box-shadow: var(--shadow-pill);
+      animation: beamSweep 6.4s linear infinite;
+      transition: transform var(--dur-fast) var(--ease-out-expo), background var(--dur-fast) ease;
+    }
+    @keyframes beamSweep {
+      from { --beam-angle: 0deg; }
+      to { --beam-angle: 360deg; }
+    }
+    .beam-pill:hover {
+      background:
+        linear-gradient(var(--surface-pill-hover), var(--surface-pill-hover)) padding-box,
+        conic-gradient(
+          from var(--beam-angle),
+          rgba(244, 208, 140, 0.36) 0deg,
+          rgba(244, 208, 140, 0.36) 288deg,
+          rgba(255, 246, 220, 0.96) 332deg,
+          rgba(244, 208, 140, 0.36) 360deg
+        ) border-box;
+    }
+    .beam-pill:active {
+      transform: scale(0.97);
+    }
+    .beam-pill svg {
+      width: 16px;
+      height: 16px;
+      stroke: var(--ink-champagne);
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+     * Act 1 HUD: Gift Box
+     * ============================================================ */
+    .box-hud {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 40px);
+      z-index: 12;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: opacity var(--dur-slow) ease, transform var(--dur-slow) var(--ease-out-expo), visibility 0s linear var(--dur-slow);
+    }
+    body[data-stage="box"] .box-hud {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      transition: opacity var(--dur-slow) ease, transform var(--dur-slow) var(--ease-out-expo), visibility 0s linear 0s;
+    }
+    .song-credit {
+      margin-top: 12px;
+      font-family: var(--serif-cn);
+      font-size: var(--fs-sm);
+      letter-spacing: 0.16em;
+      color: var(--ink-muted);
+      text-shadow: 0 1px 8px rgba(4, 2, 3, 0.92);
+    }
+
+    /* ============================================================
+     * Act 2 HUD: Christmas Tree (Clean breathing room over vortex!)
+     * ============================================================ */
+    .tree-hud {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 22px);
+      z-index: 12;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 24px;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+      transition: opacity var(--dur-slow) ease, transform var(--dur-slow) var(--ease-out-expo), visibility 0s linear var(--dur-slow);
+    }
+    body[data-stage="tree"] .tree-hud {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      transition: opacity var(--dur-slow) ease, transform var(--dur-slow) var(--ease-out-expo), visibility 0s linear 0s;
+    }
+    .hud-hint {
+      margin-top: 12px;
+      font-size: var(--fs-sm);
+      letter-spacing: 0.12em;
+      color: var(--ink-muted);
+      text-shadow: 0 1px 10px rgba(4, 2, 3, 0.96);
+    }
+
+    /* ============================================================
+     * Act 3 HUD: Saturn Planet & Kinetic Blur-Fade Album Captions
+     * ============================================================ */
+    .planet-hud {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 18px);
+      z-index: 12;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 22px;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(14px);
+      transition: opacity var(--dur-slow) ease, transform var(--dur-slow) var(--ease-out-expo), visibility 0s linear var(--dur-slow);
+    }
+    body[data-stage="planet"] .planet-hud {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      transition: opacity var(--dur-slow) ease, transform var(--dur-slow) var(--ease-out-expo), visibility 0s linear 0s;
+    }
+    .planet-caption-box {
+      width: 100%;
+      max-width: 360px;
+      text-align: center;
+      padding: 12px 20px 8px;
+      background: radial-gradient(ellipse 68% 68% at 50% 50%, rgba(10, 6, 6, 0.78) 0%, rgba(10, 6, 6, 0.36) 54%, rgba(10, 6, 6, 0) 100%);
+      margin-bottom: 6px;
+    }
+    .planet-caption-inner.is-blur-enter {
+      animation: blurFadeIn 0.46s var(--ease-out-expo) both;
+    }
+    @keyframes blurFadeIn {
+      from {
+        opacity: 0;
+        filter: blur(5px);
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0);
+      }
+    }
+    .album-head-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .album-title {
+      font-family: var(--serif-cn);
+      font-weight: 500;
+      font-size: var(--fs-lg);
+      line-height: 1.25;
+      letter-spacing: 0.08em;
+      color: var(--ink-ivory);
+      text-shadow: 0 2px 14px rgba(4, 2, 3, 0.95);
+    }
+    .album-meta {
+      font-family: var(--serif-display);
+      font-variant-numeric: tabular-nums;
+      font-size: var(--fs-sm);
+      letter-spacing: 0.10em;
+      color: var(--ink-champagne);
+      text-shadow: 0 1px 10px rgba(4, 2, 3, 0.95);
+    }
+    .album-caption {
+      margin-top: 6px;
+      font-family: var(--serif-cn);
+      font-size: var(--fs-sm);
+      line-height: 1.6;
+      letter-spacing: 0.06em;
+      color: #f2e2ca;
+      min-height: 24px;
+      text-shadow: 0 1px 12px rgba(4, 2, 3, 0.98);
+      text-wrap: balance;
+    }
+
+    /* Navigation Row with Full 44x44 Touch Targets */
+    .planet-nav-row {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .step-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--ink-champagne);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform var(--dur-fast) var(--ease-out-expo);
+    }
+    .step-btn-ring {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border-gold-subtle);
+      background: rgba(20, 12, 10, 0.68);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+    }
+    .step-btn:hover .step-btn-ring {
+      border-color: var(--border-gold);
+      background: rgba(30, 18, 14, 0.85);
+    }
+    .step-btn:active {
+      transform: scale(0.92);
+    }
+    .step-btn svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .orbit-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .orbit-dot {
+      position: relative;
+      width: 18px;
+      height: 32px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .orbit-dot::after {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(236, 203, 146, 0.34);
+      transition: width var(--dur-mid) var(--ease-out-expo), background-color var(--dur-mid) ease;
+    }
+    .orbit-dot.is-active {
+      width: 26px;
+    }
+    .orbit-dot.is-active::after {
+      width: 18px;
+      background: var(--ink-champagne);
+    }
+
+    /* ============================================================
+     * Album Inspection & Hidden Letter Sheet (Refined Elevation)
+     * ============================================================ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(5, 3, 4, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity var(--dur-mid) ease, visibility 0s linear var(--dur-mid);
+    }
+    .modal-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity var(--dur-mid) ease, visibility 0s linear 0s;
+    }
+    .modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 348px;
+      border-radius: 16px;
+      border: 1px solid var(--border-gold);
+      background: var(--surface-sheet);
+      box-shadow: var(--shadow-sheet);
+      padding: 28px 22px 22px;
+      transform: translateY(12px) scale(0.98);
+      transition: transform var(--dur-mid) var(--ease-out-expo);
+    }
+    .modal-backdrop.is-open .modal-card {
+      transform: translateY(0) scale(1);
+    }
+    .modal-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--ink-sand);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-out-expo), color 0.2s ease;
+    }
+    .modal-close-ring {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border-gold-subtle);
+      background: var(--surface-control);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-close:hover {
+      color: var(--ink-ivory);
+    }
+    .modal-close:active {
+      transform: scale(0.92);
+    }
+    .modal-close svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+    }
+
+    /* High-craft Vinyl Preview Stage inside Modal */
+    .modal-vinyl-stage {
+      position: relative;
+      width: 222px;
+      height: 162px;
+      margin: 4px auto 20px;
+    }
+    .modal-vinyl-disc {
+      position: absolute;
+      right: 0;
+      top: 6px;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at center,
+          #090708 0%, #090708 3.6%,
+          rgba(240, 200, 128, 0.55) 3.9%, rgba(240, 200, 128, 0.55) 4.5%,
+          #661a28 4.8%, #852436 14%, #4e111d 17.5%,
+          #d7a454 18%, #e8be72 19%, #9a6926 19.6%,
+          #161213 20%, #0d0b0c 26%, #141011 65%, #0c0a0b 96%, #241d1c 99%, #080607 100%);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.72);
+      animation: vinylSpin 14s linear infinite;
+    }
+    .modal-vinyl-disc::before {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 24deg,
+        rgba(255, 240, 210, 0.14) 0deg 26deg,
+        transparent 46deg 168deg,
+        rgba(255, 240, 210, 0.12) 182deg 208deg,
+        transparent 228deg 360deg
+      );
+      mask-image: radial-gradient(circle, transparent 24%, black 27%);
+      -webkit-mask-image: radial-gradient(circle, transparent 24%, black 27%);
+    }
+    .modal-vinyl-disc::after {
+      content: '';
+      position: absolute;
+      inset: 5px;
+      border-radius: 50%;
+      background: repeating-radial-gradient(
+        circle at center,
+        rgba(255, 234, 196, 0.085) 0px,
+        rgba(255, 234, 196, 0.085) 0.8px,
+        transparent 0.8px,
+        transparent 3.5px
+      );
+      mask-image: radial-gradient(circle, transparent 26%, black 29%, black 96%, transparent 98%);
+      -webkit-mask-image: radial-gradient(circle, transparent 26%, black 29%, black 96%, transparent 98%);
+    }
+    @keyframes vinylSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .modal-sleeve {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 158px;
+      height: 162px;
+      padding: 6px 6px 13px;
+      border-radius: 4px;
+      background: linear-gradient(160deg, #f8f0e2 0%, #eadbc3 100%);
+      box-shadow: 8px 12px 24px rgba(0, 0, 0, 0.68);
+    }
+    .modal-sleeve::after {
+      content: '';
+      position: absolute;
+      left: 26%;
+      right: 26%;
+      bottom: 6px;
+      height: 1px;
+      background: rgba(116, 86, 56, 0.36);
+    }
+    .modal-sleeve img {
+      width: 146px;
+      height: 143px;
+      object-fit: cover;
+      display: block;
+      border-radius: 2px;
+    }
+    .modal-album-title {
+      text-align: center;
+      font-family: var(--serif-cn);
+      font-size: var(--fs-lg);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--ink-ivory);
+    }
+    .modal-album-meta {
+      margin: 8px auto 0;
+      width: fit-content;
+      padding: 3px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold-subtle);
+      background: var(--surface-control);
+      font-family: var(--serif-display);
+      font-variant-numeric: tabular-nums;
+      font-size: var(--fs-sm);
+      letter-spacing: 0.10em;
+      color: var(--ink-champagne);
+    }
+    .modal-album-caption {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-gold-subtle);
+      text-align: center;
+      font-size: var(--fs-md);
+      line-height: 1.75;
+      letter-spacing: 0.06em;
+      color: #f1e1c8;
+      text-wrap: balance;
+    }
+    .modal-nav {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-nav-btn {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold-subtle);
+      background: var(--surface-control);
+      color: var(--ink-champagne);
+      font-family: var(--serif-cn);
+      font-size: var(--fs-sm);
+      letter-spacing: 0.12em;
+      cursor: pointer;
+      transition: transform var(--dur-fast) var(--ease-out-expo), border-color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+    }
+    .modal-nav-btn:hover {
+      border-color: var(--border-gold);
+      background: rgba(255, 236, 202, 0.09);
+    }
+    .modal-nav-btn:active {
+      transform: scale(0.96);
+    }
+    .modal-nav-btn svg {
+      width: 13px;
+      height: 13px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .modal-counter {
+      font-family: var(--serif-display);
+      font-variant-numeric: tabular-nums;
+      font-size: var(--fs-sm);
+      letter-spacing: 0.14em;
+      color: var(--ink-muted);
+    }
+
+    /* Hidden Tree-Top Star Letter Modal */
+    .letter-title {
+      font-family: var(--serif-cn);
+      font-size: var(--fs-lg);
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: var(--ink-ivory);
+      text-align: center;
+      margin-top: 4px;
+    }
+    .letter-to {
+      margin-top: 16px;
+      font-size: var(--fs-sm);
+      letter-spacing: 0.10em;
+      color: var(--ink-champagne);
+    }
+    .letter-body {
+      margin-top: 12px;
+      max-height: 44vh;
+      overflow-y: auto;
+      font-size: var(--fs-md);
+      line-height: 1.9;
+      letter-spacing: 0.05em;
+      color: #f1e2cc;
+      white-space: pre-line;
+      padding-right: 6px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(236, 203, 146, 0.34) transparent;
+    }
+    .letter-body::-webkit-scrollbar {
+      width: 4px;
+    }
+    .letter-body::-webkit-scrollbar-thumb {
+      background: rgba(236, 203, 146, 0.34);
+      border-radius: 99px;
+    }
+    .letter-sign {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-gold-subtle);
+      text-align: right;
+      font-size: var(--fs-sm);
+      letter-spacing: 0.12em;
+      color: var(--ink-sand);
+    }
+
+    /* ============================================================
+     * Compact Viewport Adaptation (iPhone SE 375x667 & short phones)
+     * ============================================================ */
+    @media (max-height: 700px) {
+      .hero-header {
+        top: calc(env(safe-area-inset-top, 0px) + 16px);
+      }
+      body[data-stage="tree"] .hero-header,
+      body[data-stage="planet"] .hero-header {
+        top: calc(env(safe-area-inset-top, 0px) + 12px);
+      }
+      .hero-title,
+      body[data-stage="tree"] .hero-title,
+      body[data-stage="planet"] .hero-title {
+        font-size: var(--fs-xl);
+      }
+      .hero-subtitle,
+      body[data-stage="tree"] .hero-subtitle,
+      body[data-stage="planet"] .hero-subtitle {
+        margin-top: 4px;
+        font-size: var(--fs-xs);
+      }
+      .box-hud {
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
+      }
+      .tree-hud {
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
+      }
+      .planet-hud {
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+      }
+      .planet-caption-box {
+        padding: 6px 12px 4px;
+        margin-bottom: 4px;
+      }
+      .album-title {
+        font-size: var(--fs-lg);
+      }
+      .album-meta {
+        font-size: var(--fs-xs);
+      }
+      .album-caption {
+        margin-top: 4px;
+        font-size: var(--fs-sm);
+        line-height: 1.5;
+        min-height: 20px;
+      }
+      .planet-nav-row {
+        margin-bottom: 6px;
+      }
+      .step-btn {
+        height: 38px;
+      }
+      .beam-pill {
+        min-height: 40px;
+        padding: 8px 20px;
+        font-size: var(--fs-sm);
+      }
+      .hud-hint,
+      .song-credit {
+        font-size: var(--fs-xs);
+      }
+      .modal-card {
+        padding: 22px 18px 18px;
+      }
+      .modal-vinyl-stage {
+        transform: scale(0.9);
+        margin: 0 auto 12px;
+      }
+    }
+
+    /* ============================================================
+     * Desktop Cinema Viewport Adaptation (>= 768px)
+     * ============================================================ */
+    @media (min-width: 768px) {
+      .hero-header {
+        top: 28px;
+      }
+      body[data-stage="tree"] .hero-header,
+      body[data-stage="planet"] .hero-header {
+        top: 22px;
+      }
+      .hero-title,
+      body[data-stage="tree"] .hero-title,
+      body[data-stage="planet"] .hero-title {
+        font-size: 40px;
+      }
+      .hero-subtitle,
+      body[data-stage="tree"] .hero-subtitle,
+      body[data-stage="planet"] .hero-subtitle {
+        font-size: var(--fs-md);
+      }
+      .planet-caption-box {
+        max-width: 520px;
+      }
+      .album-title {
+        font-size: var(--fs-xl);
+      }
+      .album-meta {
+        font-size: var(--fs-md);
+      }
+      .album-caption {
+        font-size: var(--fs-md);
+      }
+      .beam-pill {
+        padding: 12px 28px;
+        font-size: var(--fs-md);
+      }
+      .hud-hint,
+      .song-credit {
+        font-size: var(--fs-sm);
+      }
+    }
+
+    /* ============================================================
+     * Social-Share OG Cover Render Mode (?og=1 at 1200x630)
+     * ============================================================ */
+    body.is-og .music-btn,
+    body.is-og .box-hud,
+    body.is-og .tree-hud,
+    body.is-og .planet-nav-row,
+    body.is-og #toTreeBtn {
+      display: none !important;
+    }
+    body.is-og .hero-header {
+      top: 22px;
+    }
+    body.is-og .hero-title {
+      font-size: 34px;
+    }
+    body.is-og .planet-hud {
+      bottom: 20px;
+    }
+    body.is-og .planet-caption-box {
+      margin-bottom: 0;
+    }
+
+    /* Respect Reduced Motion Preference */
+    @media (prefers-reduced-motion: reduce) {
+      .beam-pill,
+      .music-btn .bar,
+      .modal-vinyl-disc,
+      .hero-subtitle.is-blur-enter,
+      .planet-caption-inner.is-blur-enter {
+        animation: none !important;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Deterministic screenshot mode (?t=...) */
+    body.is-deterministic *,
+    body.is-deterministic *::before,
+    body.is-deterministic *::after {
+      transition: none !important;
+      animation-play-state: paused !important;
+    }
+  </style>
+</head>
+<body data-stage="box">
+  <canvas id="stage" aria-label="暖金微粒圣诞树与黑胶唱片交互场景"></canvas>
+  <div class="film-vignette" aria-hidden="true"></div>
+
+  <!-- Top-right discreet music toggle (44x44 touch target, 1.5px inline SVG) -->
+  <button class="music-btn" id="musicBtn" type="button" aria-label="播放或暂停背景音乐" aria-pressed="false">
+    <!-- Playing: minimalist animated 3-bar soundwave -->
+    <svg id="musicIconOn" viewBox="0 0 24 24" style="display:none" aria-hidden="true">
+      <line class="bar bar-1" x1="7" y1="10" x2="7" y2="18" />
+      <line class="bar bar-2" x1="12" y1="6" x2="12" y2="18" />
+      <line class="bar bar-3" x1="17" y1="9" x2="17" y2="18" />
+    </svg>
+    <!-- Paused: crisp musical note with mute slash -->
+    <svg id="musicIconOff" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M9 18V5l12-2v13" />
+      <circle cx="6" cy="18" r="3" />
+      <circle cx="18" cy="16" r="3" />
+      <line x1="3" y1="3" x2="21" y2="21" />
+    </svg>
+  </button>
+
+  <!-- Main Header: strictly no eyebrow/kicker above h1, no gradient text -->
+  <header class="hero-header">
+    <h1 class="hero-title" id="heroTitle">Merry Christmas</h1>
+    <p class="hero-subtitle" id="heroSubtitle">圣诞快乐 · 拆开一份小礼物</p>
+  </header>
+
+  <!-- Act 1 HUD: Gift Box -->
+  <section class="box-hud" aria-label="拆开圣诞礼物">
+    <button class="beam-pill" id="openBoxBtn" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3v3m0 12v3M3 12h3m12 0h3M6.2 6.2l2.1 2.1m7.4 7.4 2.1 2.1m0-11.6-2.1 2.1M8.3 15.7l-2.1 2.1" />
+      </svg>
+      <span id="giftPromptText">轻触拆开你的圣诞礼物</span>
+    </button>
+    <div class="song-credit" id="songCreditText">赵雷 · 《我记得》</div>
+  </section>
+
+  <!-- Act 2 HUD: Christmas Tree (clean vortex breathing room) -->
+  <section class="tree-hud" aria-label="圣诞树模式控制">
+    <button class="beam-pill" id="toPlanetBtn" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="5" />
+        <ellipse cx="12" cy="12" rx="10.5" ry="3.4" transform="rotate(-24 12 12)" />
+      </svg>
+      <span id="toPlanetLabel">化身星球</span>
+    </button>
+    <div class="hud-hint">拖动旋转 · 轻触唱片查看</div>
+  </section>
+
+  <!-- Act 3 HUD: Saturn Planet & Magnified Peeking Vinyl -->
+  <section class="planet-hud" aria-label="黑胶星球导览">
+    <div class="planet-caption-box">
+      <div class="planet-caption-inner" id="planetCaptionInner">
+        <div class="album-head-row">
+          <h2 class="album-title" id="planetAlbumTitle">《署前街少年》</h2>
+          <span class="album-meta" id="planetAlbumMeta">2022 · 专辑</span>
+        </div>
+        <p class="album-caption" id="planetAlbumCaption"></p>
+      </div>
+    </div>
+
+    <div class="planet-nav-row">
+      <button class="step-btn" id="prevAlbumBtn" type="button" aria-label="上一张专辑">
+        <span class="step-btn-ring">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg>
+        </span>
+      </button>
+      <div class="orbit-dots" id="orbitDots" role="tablist" aria-label="切换赵雷专辑"></div>
+      <button class="step-btn" id="nextAlbumBtn" type="button" aria-label="下一张专辑">
+        <span class="step-btn-ring">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+        </span>
+      </button>
+    </div>
+
+    <button class="beam-pill" id="toTreeBtn" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3 6.5 11h3.2L5 18h14l-4.7-7h3.2L12 3Z" />
+        <path d="M12 18v3" />
+      </svg>
+      <span id="toTreeLabel">回到星树</span>
+    </button>
+  </section>
+
+  <!-- Album Detail Inspection Sheet -->
+  <div class="modal-backdrop" id="albumModal" role="dialog" aria-modal="true" aria-labelledby="modalAlbumTitle" aria-hidden="true">
+    <div class="modal-card">
+      <button class="modal-close" id="closeAlbumModal" type="button" aria-label="关闭唱片详情">
+        <span class="modal-close-ring">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </span>
+      </button>
+      <div class="modal-vinyl-stage">
+        <div class="modal-vinyl-disc" aria-hidden="true"></div>
+        <div class="modal-sleeve">
+          <img id="modalCoverImg" src="./covers/04.jpg" alt="专辑封面" />
+        </div>
+      </div>
+      <h3 class="modal-album-title" id="modalAlbumTitle">《署前街少年》</h3>
+      <div class="modal-album-meta" id="modalAlbumMeta">2022 · 专辑</div>
+      <p class="modal-album-caption" id="modalAlbumCaption"></p>
+      <div class="modal-nav">
+        <button class="modal-nav-btn" id="modalPrevBtn" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg>
+          <span>上一张</span>
+        </button>
+        <span class="modal-counter" id="modalCounter">04 / 08</span>
+        <button class="modal-nav-btn" id="modalNextBtn" type="button">
+          <span>下一张</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Optional Tree-Top Star Hidden Long Letter Modal -->
+  <div class="modal-backdrop" id="letterModal" role="dialog" aria-modal="true" aria-labelledby="letterTitle" aria-hidden="true">
+    <div class="modal-card">
+      <button class="modal-close" id="closeLetterModal" type="button" aria-label="关闭信件">
+        <span class="modal-close-ring">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </span>
+      </button>
+      <h3 class="letter-title" id="letterTitle"></h3>
+      <div class="letter-to" id="letterTo"></div>
+      <div class="letter-body" id="letterBody"></div>
+      <div class="letter-sign" id="letterSign"></div>
+    </div>
+  </div>
+
+  <audio id="bgmAudio" src="./audio/bgm.mp4" loop preload="auto" playsinline></audio>
+
+  <script src="./config.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      /* ==============================================================
+       * 1. Configuration & URL Parameters
+       * ============================================================== */
+      const CFG = Object.assign({
+        toName: '',
+        fromName: '',
+        title: 'Merry Christmas',
+        subtitles: {
+          box: '圣诞快乐 · 拆开一份小礼物',
+          tree: '岁末平安，冬夜灯暖',
+          planet: '时空是个圆圈'
+        },
+        giftPrompt: '轻触拆开你的圣诞礼物',
+        songCredit: '赵雷 · 《我记得》',
+        buttons: { toPlanet: '化身星球', toTree: '回到星树' },
+        bgmSrc: './audio/bgm.mp4',
+        bgmVolume: 0.85,
+        albumCaptions: {},
+        finalLetterTitle: '冬夜来信',
+        finalLetter: ''
+      }, window.CHRISTMAS_CONFIG || {});
+
+      const params = new URLSearchParams(window.location.search);
+      const paramStage = params.get('stage');
+      const paramT = params.has('t') ? parseFloat(params.get('t')) : null;
+      const paramFocus = params.has('focus') ? parseInt(params.get('focus'), 10) : 0;
+      const paramDetail = params.get('detail') === '1';
+      const paramOg = params.get('og') === '1';
+
+      const isDeterministic = paramT !== null && Number.isFinite(paramT);
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (isDeterministic) document.body.classList.add('is-deterministic');
+      if (paramOg) document.body.classList.add('is-og');
+
+      const initialStage = (paramStage === 'tree' || paramStage === 'planet' || paramStage === 'box')
+        ? paramStage
+        : 'box';
+
+      const HAS_LETTER = typeof CFG.finalLetter === 'string' && CFG.finalLetter.trim().length > 0;
+      const $ = (id) => document.getElementById(id);
+
+      function getSubtitleForStage(stageName) {
+        const subs = CFG.subtitles || {};
+        const base = subs[stageName] || subs.box || '岁末平安，冬夜灯暖';
+        const to = typeof CFG.toName === 'string' ? CFG.toName.trim() : '';
+        if (to && stageName !== 'planet') {
+          return `致 ${to} · ${base}`;
+        }
+        return base;
+      }
+
+      $('heroTitle').textContent = CFG.title || 'Merry Christmas';
+      $('heroSubtitle').textContent = getSubtitleForStage(initialStage);
+      $('giftPromptText').textContent = CFG.giftPrompt || '轻触拆开你的圣诞礼物';
+      $('songCreditText').textContent = CFG.songCredit || '赵雷 · 《我记得》';
+      $('toPlanetLabel').textContent = (CFG.buttons && CFG.buttons.toPlanet) || '化身星球';
+      $('toTreeLabel').textContent = (CFG.buttons && CFG.buttons.toTree) || '回到星树';
+
+      const bgmAudio = $('bgmAudio');
+      const TARGET_BGM_VOL = typeof CFG.bgmVolume === 'number' ? clampNum(CFG.bgmVolume, 0, 1) : 0.85;
+      if (CFG.bgmSrc) {
+        bgmAudio.src = CFG.bgmSrc;
+        bgmAudio.volume = TARGET_BGM_VOL;
+      }
+
+      function clampNum(v, lo, hi) {
+        return v < lo ? lo : (v > hi ? hi : v);
+      }
+
+      /* ==============================================================
+       * 2. Album Data & Image Loader (100% self-contained ./covers/*)
+       * ============================================================== */
+      const FALLBACK_ALBUMS = [
+        { id: 1, file: '01.jpg', title: '赵小雷', year: '2011', type: '专辑', defaultCaption: '一把吉他，唱完那些年走过的街巷。' },
+        { id: 2, file: '02.jpg', title: '吉姆餐厅', year: '2014', type: '专辑', defaultCaption: '夜色慢下来，门廊亮着一盏暖灯。' },
+        { id: 3, file: '03.jpg', title: '无法长大', year: '2016', type: '专辑', defaultCaption: '世界很大，仍留着一点少年的天真。' },
+        { id: 4, file: '04.jpg', title: '署前街少年', year: '2022', type: '专辑', defaultCaption: '巷口风声依旧，记得那些发光的旧时光。' },
+        { id: 5, file: '05.jpg', title: '再也不会去丽江', year: '2015', type: '单曲', defaultCaption: '旧风景留在远方，风吹过依然清朗。' },
+        { id: 6, file: '06.jpg', title: '静下来', year: '2017', type: '单曲', defaultCaption: '忙完这一年，今夜听首歌静下来。' },
+        { id: 7, file: '07.jpg', title: '彩虹下面', year: '2018', type: '单曲', defaultCaption: '愿接下来的日子，晴朗自在，顺风顺水。' },
+        { id: 8, file: '08.jpg', title: '小人物', year: '2019', type: '单曲', defaultCaption: '平凡的日常里，也有闪亮的瞬间。' }
+      ];
+
+      let albums = FALLBACK_ALBUMS.slice();
+      const coverImages = new Array(8).fill(null);
+      let readyResolve = null;
+      window.__READY__ = new Promise((res) => { readyResolve = res; });
+
+      function getAlbumCaption(album) {
+        const custom = CFG.albumCaptions && CFG.albumCaptions[album.id];
+        if (typeof custom === 'string' && custom.trim()) return custom.trim();
+        return album.defaultCaption || '岁末平安，冬夜灯暖。';
+      }
+
+      /* ==============================================================
+       * 3. Deterministic PRNG & Easing Math
+       * ============================================================== */
+      function mulberry32(seed) {
+        let a = seed >>> 0;
+        return function () {
+          a |= 0;
+          a = (a + 0x6D2B79F5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      const rand = mulberry32(20251225);
+
+      function randNorm() {
+        let u = 0, v = 0;
+        while (u === 0) u = rand();
+        while (v === 0) v = rand();
+        return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+      }
+
+      const clamp = clampNum;
+      function easeInOutCubic(x) {
+        return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+      }
+      function easeOutCubic(x) {
+        return 1 - Math.pow(1 - x, 3);
+      }
+      function easeOutBack(x) {
+        const c1 = 1.15;
+        const c3 = c1 + 1;
+        return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+      }
+
+      /* ==============================================================
+       * 4. Canvas Setup & Pre-Rendered Micro-Glow Sprites
+       * ============================================================== */
+      const canvas = $('stage');
+      const ctx = canvas.getContext('2d', { alpha: false });
+
+      let W = window.innerWidth || 390;
+      let H = window.innerHeight || 844;
+      let DPR = Math.min(window.devicePixelRatio || 1, 2);
+
+      function resizeCanvas() {
+        W = window.innerWidth || 390;
+        H = window.innerHeight || 844;
+        DPR = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(W * DPR);
+        canvas.height = Math.round(H * DPR);
+        canvas.style.width = W + 'px';
+        canvas.style.height = H + 'px';
+      }
+      resizeCanvas();
+
+      function makeGlowSprite(coreHex, midRgba, outerRgba, size) {
+        const c = document.createElement('canvas');
+        c.width = size;
+        c.height = size;
+        const g = c.getContext('2d');
+        const half = size * 0.5;
+        const grad = g.createRadialGradient(half, half, 0, half, half, half);
+        grad.addColorStop(0.0, coreHex);
+        grad.addColorStop(0.18, coreHex);
+        grad.addColorStop(0.42, midRgba);
+        grad.addColorStop(1.0, outerRgba);
+        g.fillStyle = grad;
+        g.fillRect(0, 0, size, size);
+        return c;
+      }
+
+      const SPRITES = [
+        makeGlowSprite('#fffdf6', 'rgba(255, 232, 184, 0.55)', 'rgba(255, 200, 110, 0)', 32), // 0: Champagne Ivory
+        makeGlowSprite('#ffefd0', 'rgba(246, 196, 108, 0.56)', 'rgba(232, 148, 56, 0)', 32),  // 1: Candlelight Gold
+        makeGlowSprite('#ffe1b5', 'rgba(228, 126, 56, 0.55)', 'rgba(180, 74, 24, 0)', 32),    // 2: Sunset Amber
+        makeGlowSprite('#d8f5e5', 'rgba(84, 166, 128, 0.52)', 'rgba(34, 98, 72, 0)', 32)      // 3: Deep Pine Emerald
+      ];
+
+      const PALETTE_RGB = [
+        '255,248,232', // 0: Pure Champagne Ivory
+        '252,222,158', // 1: Luminous Candle Gold
+        '242,188,104', // 2: Warm Hearth Gold
+        '226,142,68',  // 3: Sunset Amber
+        '192,102,44',  // 4: Nostalgic Dusk Copper
+        '86,168,132',  // 5: Subtle Pine-Emerald Light
+        '50,122,92'    // 6: Deep Pine-Emerald Shadow
+      ];
+
+      /* ==============================================================
+       * 5. World Geometry & Adaptive Micro-Particles (Android/WeChat safe)
+       * ============================================================== */
+      const isWeChat = /MicroMessenger/i.test(navigator.userAgent || '');
+      const isLowTierDevice = !isDeterministic && (
+        (typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency <= 4) ||
+        (typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 4) ||
+        (isWeChat && Math.min(W, H) <= 440)
+      );
+      const PERF_SCALE = isLowTierDevice ? 0.62 : 1.0;
+      const PERF_ALPHA_BOOST = isLowTierDevice ? 1.12 : 1.0;
+
+      const FLOOR_Y = -2.05;
+      const TREE_BASE_Y = -2.02;
+      const TREE_HEIGHT = 4.66;
+      const TREE_APEX_Y = TREE_BASE_Y + TREE_HEIGHT;
+      const TREE_BASE_R = 1.78;
+
+      const PLANET_CY = 1.18;
+      const PLANET_TILT_Z = -26.5 * Math.PI / 180;
+      const PLANET_TILT_X = 9.6 * Math.PI / 180;
+      const COS_TZ = Math.cos(PLANET_TILT_Z), SIN_TZ = Math.sin(PLANET_TILT_Z);
+      const COS_TX = Math.cos(PLANET_TILT_X), SIN_TX = Math.sin(PLANET_TILT_X);
+
+      function tiltPlanetPoint(lx, ly, lz) {
+        const y1 = ly * COS_TX - lz * SIN_TX;
+        const z1 = ly * SIN_TX + lz * COS_TX;
+        const x2 = lx * COS_TZ - y1 * SIN_TZ;
+        const y2 = lx * SIN_TZ + y1 * COS_TZ;
+        return [x2, y2 + PLANET_CY, z1];
+      }
+
+      // ---- A. Background Sky Stars (240) & Distant "万家灯火" Horizon Lights (95) ----
+      const SKY_COUNT = 240;
+      const skyX = new Float32Array(SKY_COUNT);
+      const skyY = new Float32Array(SKY_COUNT);
+      const skyS = new Float32Array(SKY_COUNT);
+      const skyA = new Float32Array(SKY_COUNT);
+      const skyP = new Float32Array(SKY_COUNT);
+      const skyC = new Uint8Array(SKY_COUNT);
+
+      for (let i = 0; i < SKY_COUNT; i++) {
+        skyX[i] = rand();
+        skyY[i] = Math.pow(rand(), 1.35) * 0.64;
+        skyS[i] = 0.52 + Math.pow(rand(), 2.2) * 1.12;
+        skyA[i] = 0.22 + rand() * 0.56;
+        skyP[i] = rand() * Math.PI * 2;
+        skyC[i] = rand() < 0.55 ? 0 : (rand() < 0.8 ? 1 : 3);
+      }
+
+      const HORIZON_COUNT = 95;
+      const horX = new Float32Array(HORIZON_COUNT);
+      const horY = new Float32Array(HORIZON_COUNT);
+      const horS = new Float32Array(HORIZON_COUNT);
+      const horA = new Float32Array(HORIZON_COUNT);
+      const horP = new Float32Array(HORIZON_COUNT);
+
+      for (let i = 0; i < HORIZON_COUNT; i++) {
+        horX[i] = rand();
+        horY[i] = 0.54 + Math.abs(randNorm()) * 0.048;
+        horS[i] = 0.7 + rand() * 1.05;
+        horA[i] = 0.08 + rand() * 0.22;
+        horP[i] = rand() * Math.PI * 2;
+      }
+
+      // ---- B. Sweeping High-Contrast 4-Arm Archimedean Golden-Amber Spiral Vortex Floor ----
+      const FLOOR_COUNT = Math.round(8800 * PERF_SCALE);
+      const flR = new Float32Array(FLOOR_COUNT);
+      const flAng = new Float32Array(FLOOR_COUNT);
+      const flYOff = new Float32Array(FLOOR_COUNT);
+      const flSize = new Float32Array(FLOOR_COUNT);
+      const flBright = new Float32Array(FLOOR_COUNT);
+      const flPhase = new Float32Array(FLOOR_COUNT);
+      const flColor = new Uint8Array(FLOOR_COUNT);
+      const flIsHero = new Uint8Array(FLOOR_COUNT);
+
+      const FLOOR_ARMS = 4;
+      const FLOOR_SPARSE_START = Math.round(FLOOR_COUNT * 0.952);
+      for (let i = 0; i < FLOOR_COUNT; i++) {
+        const isSparseDust = i >= FLOOR_SPARSE_START;
+        let r, ang;
+        if (!isSparseDust) {
+          const arm = i % FLOOR_ARMS;
+          const u = Math.pow(rand(), 0.78);
+          const baseR = 0.16 + u * 6.35;
+          const spiralTheta = (arm / FLOOR_ARMS) * Math.PI * 2 + baseR * 2.12;
+          const radialJitter = randNorm() * (0.040 + 0.014 * baseR);
+          r = Math.max(0.06, baseR + radialJitter);
+          ang = spiralTheta + randNorm() * 0.022;
+        } else {
+          r = 0.25 + Math.pow(rand(), 0.72) * 6.1;
+          ang = rand() * Math.PI * 2;
+        }
+
+        flR[i] = r;
+        flAng[i] = ang;
+        flYOff[i] = (rand() - 0.5) * 0.02;
+        flPhase[i] = rand() * Math.PI * 2;
+
+        const normR = clamp(r / 6.4, 0, 1);
+        const sparkleRoll = rand();
+        flSize[i] = sparkleRoll > 0.96 ? (1.24 + rand() * 0.36) : (0.45 + Math.pow(rand(), 1.6) * 0.62);
+        flIsHero[i] = (sparkleRoll > 0.986 && r < 4.9) ? 1 : 0;
+
+        const coreBoost = Math.exp(-r * 0.58) * 0.52;
+        const outerFade = 1.0 - Math.pow(normR, 1.38) * 0.54;
+        flBright[i] = clamp((isSparseDust ? 0.22 : 0.84) * outerFade + coreBoost + rand() * 0.24, 0.08, 1.0);
+
+        if (r < 1.45) {
+          flColor[i] = rand() < 0.62 ? 0 : 1;
+        } else if (r < 3.9) {
+          flColor[i] = rand() < 0.40 ? 0 : (rand() < 0.82 ? 1 : 2);
+        } else {
+          flColor[i] = rand() < 0.30 ? 1 : (rand() < 0.75 ? 2 : 3);
+        }
+      }
+
+      // ---- C. Morphable Main Constellation (Adaptive ultra-fine micro-particles) ----
+      const MAIN_COUNT = Math.round(14400 * PERF_SCALE);
+      const RIBBON_END = Math.round(MAIN_COUNT * 0.165);
+      const CROWN_END = Math.round(MAIN_COUNT * 0.200);
+      const LOWER_TIER_END = Math.round(MAIN_COUNT * 0.365);
+      const PLANET_CORE_END = Math.round(MAIN_COUNT * 0.305);
+      const BOX_HALO_A = Math.round(MAIN_COUNT * 0.27);
+      const BOX_HALO_B = Math.round(MAIN_COUNT * 0.50);
+
+      const treeX = new Float32Array(MAIN_COUNT);
+      const treeY = new Float32Array(MAIN_COUNT);
+      const treeZ = new Float32Array(MAIN_COUNT);
+      const treeCol = new Uint8Array(MAIN_COUNT);
+
+      const plLocalR = new Float32Array(MAIN_COUNT);
+      const plLocalAng = new Float32Array(MAIN_COUNT);
+      const plLocalY = new Float32Array(MAIN_COUNT);
+      const plOrbitSpeed = new Float32Array(MAIN_COUNT);
+      const plCol = new Uint8Array(MAIN_COUNT);
+      const plShade = new Float32Array(MAIN_COUNT);
+
+      const bxR = new Float32Array(MAIN_COUNT);
+      const bxAng = new Float32Array(MAIN_COUNT);
+      const bxY = new Float32Array(MAIN_COUNT);
+      const bxSpeed = new Float32Array(MAIN_COUNT);
+
+      const pSize = new Float32Array(MAIN_COUNT);
+      const pBright = new Float32Array(MAIN_COUNT);
+      const pPhase = new Float32Array(MAIN_COUNT);
+      const pHero = new Uint8Array(MAIN_COUNT);
+      const pSeed = new Float32Array(MAIN_COUNT);
+
+      function treeRadiusAt(h) {
+        const taper = Math.pow(1 - h, 0.94);
+        const tierWave = 1 + 0.118 * Math.sin(h * Math.PI * 16) * (1 - h * 0.28);
+        return TREE_BASE_R * taper * tierWave;
+      }
+
+      for (let i = 0; i < MAIN_COUNT; i++) {
+        pPhase[i] = rand() * Math.PI * 2;
+        pSeed[i] = rand();
+
+        /* -- 1. TREE TARGET (Lush fuller tiered fir silhouette + cleanly tucked ribbon!) -- */
+        if (i < RIBBON_END) {
+          // Refined champagne-gold spiral ribbon smoothly tucking into base vortex
+          const u = i / RIBBON_END;
+          const h = 0.015 + u * 0.965;
+          const turns = 5.35;
+          const theta = u * turns * Math.PI * 2 + (rand() - 0.5) * 0.10;
+          const baseEase = 0.68 + 0.32 * easeOutCubic(clamp(u / 0.14, 0, 1));
+          const baseR = treeRadiusAt(h) * 1.015 * baseEase;
+          const radialSpread = randNorm() * (0.015 + 0.020 * (1 - h));
+          const r = Math.max(0.015, baseR + radialSpread);
+          const yOff = randNorm() * 0.015;
+          treeX[i] = Math.sin(theta) * r;
+          treeY[i] = TREE_BASE_Y + h * TREE_HEIGHT + yOff;
+          treeZ[i] = Math.cos(theta) * r;
+          treeCol[i] = rand() < 0.72 ? 0 : 1;
+          pSize[i] = rand() > 0.92 ? (1.16 + rand() * 0.30) : (0.50 + rand() * 0.46);
+          const endTaper = clamp(u / 0.08, 0.35, 1) * clamp((1 - u) / 0.05, 0.4, 1);
+          pBright[i] = (0.72 + rand() * 0.22) * endTaper;
+          pHero[i] = rand() > 0.96 ? 1 : 0;
+        } else if (i < CROWN_END) {
+          // Tree-top incandescent starburst crown
+          const k = i - RIBBON_END;
+          const crownTotal = CROWN_END - RIBBON_END;
+          if (k < crownTotal * 0.56) {
+            const ray = k % 4;
+            const dist = Math.pow(rand(), 1.9) * 0.36;
+            const spread = randNorm() * 0.013;
+            let lx = 0, ly = 0;
+            if (ray === 0) { lx = dist; ly = spread; }
+            else if (ray === 1) { lx = -dist; ly = spread; }
+            else if (ray === 2) { lx = spread; ly = dist * 1.12; }
+            else { lx = spread; ly = -dist * 0.92; }
+            treeX[i] = lx;
+            treeY[i] = TREE_APEX_Y + 0.06 + ly;
+            treeZ[i] = randNorm() * 0.022;
+            treeCol[i] = rand() < 0.82 ? 0 : 1;
+            pSize[i] = 0.55 + rand() * 0.58;
+            pBright[i] = 0.86 + rand() * 0.14;
+            pHero[i] = rand() > 0.88 ? 1 : 0;
+          } else {
+            const a = rand() * Math.PI * 2;
+            const el = (rand() - 0.5) * Math.PI;
+            const rad = Math.pow(rand(), 1.55) * 0.26;
+            treeX[i] = Math.cos(a) * Math.cos(el) * rad;
+            treeY[i] = TREE_APEX_Y + 0.06 + Math.sin(el) * rad;
+            treeZ[i] = Math.sin(a) * Math.cos(el) * rad;
+            treeCol[i] = rand() < 0.68 ? 0 : 1;
+            pSize[i] = 0.50 + rand() * 0.52;
+            pBright[i] = 0.70 + rand() * 0.30;
+            pHero[i] = rand() > 0.92 ? 1 : 0;
+          }
+        } else if (i < LOWER_TIER_END) {
+          // Lush dense lower-to-mid conifer bough fullness (h = 0.0..0.54)
+          const h = Math.pow(rand(), 1.18) * 0.54;
+          const maxR = treeRadiusAt(h);
+          const theta = rand() * Math.PI * 2;
+          const boughLobe = 0.88 + 0.12 * Math.cos(theta * 7 + Math.floor(h * 8) * 1.3);
+          const r = maxR * boughLobe * (0.46 + 0.54 * Math.pow(rand(), 0.45));
+          const droop = -0.075 * (r / (maxR + 0.001));
+          treeX[i] = Math.sin(theta) * r;
+          treeY[i] = TREE_BASE_Y + h * TREE_HEIGHT + droop;
+          treeZ[i] = Math.cos(theta) * r;
+          const cr = rand();
+          if (cr < 0.30) treeCol[i] = 0;
+          else if (cr < 0.64) treeCol[i] = 1;
+          else if (cr < 0.78) treeCol[i] = 2;
+          else if (cr < 0.91) treeCol[i] = 5;
+          else treeCol[i] = 6;
+          pSize[i] = 0.46 + Math.pow(rand(), 1.50) * 0.68;
+          pBright[i] = 0.68 + rand() * 0.32;
+          pHero[i] = rand() > 0.982 ? 1 : 0;
+        } else {
+          // Main sculpted powdery fir-tree shell & layered boughs
+          const h = 1 - Math.sqrt(1 - rand() * 0.994);
+          const maxR = treeRadiusAt(h);
+          const theta = rand() * Math.PI * 2;
+          const boughLobe = 0.90 + 0.10 * Math.cos(theta * 6 + Math.floor(h * 9) * 1.4);
+          const shellBias = rand() < 0.78 ? (0.72 + 0.28 * Math.pow(rand(), 0.46)) : (0.28 + 0.48 * rand());
+          const r = maxR * boughLobe * shellBias;
+          const droop = -0.060 * (r / (maxR + 0.001)) * (1 - h * 0.52);
+          treeX[i] = Math.sin(theta) * r;
+          treeY[i] = TREE_BASE_Y + h * TREE_HEIGHT + droop;
+          treeZ[i] = Math.cos(theta) * r;
+
+          const cRoll = rand();
+          if (cRoll < 0.35) treeCol[i] = 0;
+          else if (cRoll < 0.66) treeCol[i] = 1;
+          else if (cRoll < 0.78) treeCol[i] = 2;
+          else if (cRoll < 0.85) treeCol[i] = 3;
+          else if (cRoll < 0.94) treeCol[i] = 5;
+          else treeCol[i] = 6;
+
+          const szRoll = rand();
+          pSize[i] = szRoll > 0.96 ? (1.18 + rand() * 0.34) : (0.45 + Math.pow(rand(), 1.55) * 0.64);
+          pBright[i] = (treeCol[i] >= 5 ? 0.72 : 0.66) + rand() * 0.34;
+          pHero[i] = szRoll > 0.980 ? 1 : 0;
+        }
+
+        /* -- 2. PLANET TARGET (Solid Directional-Lit Golden Orb + Tilted Saturn Ring) -- */
+        if (i < PLANET_CORE_END) {
+          const u = rand() * 2 - 1;
+          const theta = rand() * Math.PI * 2;
+          const isOuterShell = rand() < 0.68;
+          const rad = isOuterShell ? (0.68 + 0.11 * Math.pow(rand(), 0.55)) : (0.08 + 0.60 * Math.cbrt(rand()));
+          const s = Math.sqrt(Math.max(0, 1 - u * u));
+          const lx = rad * s * Math.cos(theta);
+          const ly = rad * u;
+          const lz = rad * s * Math.sin(theta);
+
+          plLocalR[i] = Math.hypot(lx, lz);
+          plLocalAng[i] = Math.atan2(lz, lx);
+          plLocalY[i] = ly;
+          plOrbitSpeed[i] = 0.16;
+
+          // Subtle planetary volume shading (rich warm sunlit core -> warm bronze terminator)
+          plShade[i] = isOuterShell ? (0.72 + 0.34 * clamp((ly + 0.55) / 1.35, 0, 1)) : 0.92;
+
+          const rCol = rand();
+          if (!isOuterShell && rCol < 0.55) plCol[i] = 0;
+          else if (Math.abs(u) < 0.26 && rCol < 0.64) plCol[i] = 0;
+          else if (rCol < 0.68) plCol[i] = 1;
+          else if (rCol < 0.90) plCol[i] = 2;
+          else plCol[i] = 3;
+        } else {
+          // Razor-sharp micro-particles forming the gleaming tilted Saturn ring
+          const bandRoll = rand();
+          let ringR;
+          if (bandRoll < 0.38) {
+            ringR = 1.02 + rand() * 0.46;
+          } else if (bandRoll < 0.78) {
+            ringR = 1.48 + rand() * 0.58;
+          } else if (bandRoll < 0.96) {
+            ringR = 2.15 + rand() * 0.50;
+          } else {
+            ringR = 2.65 + Math.pow(rand(), 1.5) * 0.30;
+          }
+          const ang = rand() * Math.PI * 2;
+          const thickness = randNorm() * (0.015 + (ringR - 1.02) * 0.007);
+
+          plLocalR[i] = ringR;
+          plLocalAng[i] = ang;
+          plLocalY[i] = thickness;
+          plOrbitSpeed[i] = 0.22 / Math.pow(ringR, 0.45);
+          plShade[i] = 1.0;
+
+          if (ringR < 1.55) {
+            plCol[i] = rand() < 0.80 ? 0 : 1;
+          } else if (ringR < 2.08) {
+            plCol[i] = rand() < 0.52 ? 0 : (rand() < 0.88 ? 1 : 2);
+          } else {
+            plCol[i] = rand() < 0.34 ? 0 : (rand() < 0.78 ? 1 : 2);
+          }
+        }
+
+        /* -- 3. ACT 1 GIFT BOX AMBIENT ORBITAL HALO -- */
+        if (i < BOX_HALO_A) {
+          const u = i / BOX_HALO_A;
+          const ribbonIdx = i % 2;
+          bxR[i] = 1.72 + Math.pow(rand(), 0.72) * 1.42;
+          bxAng[i] = u * Math.PI * 6 + ribbonIdx * Math.PI + randNorm() * 0.10;
+          bxY[i] = -0.35 + Math.sin(bxAng[i] + ribbonIdx * Math.PI) * 0.42 + randNorm() * 0.10;
+          bxSpeed[i] = 0.22 + (1 - clamp(bxR[i] / 3.2, 0, 1)) * 0.22;
+        } else if (i < BOX_HALO_B) {
+          const h = Math.pow(rand(), 1.35);
+          bxR[i] = 0.08 + h * 1.18 + Math.abs(randNorm()) * 0.09;
+          bxAng[i] = rand() * Math.PI * 2;
+          bxY[i] = 0.38 + h * 2.38;
+          bxSpeed[i] = 0.30;
+        } else {
+          bxR[i] = 2.05 + Math.pow(rand(), 0.65) * 3.4;
+          bxAng[i] = rand() * Math.PI * 2;
+          bxY[i] = -1.6 + rand() * 4.6;
+          bxSpeed[i] = 0.05 + rand() * 0.07;
+        }
+      }
+
+      // ---- D. Rising Hearth Ember Sparks ----
+      const EMBER_COUNT = Math.round(115 * PERF_SCALE);
+      const embX = new Float32Array(EMBER_COUNT);
+      const embY0 = new Float32Array(EMBER_COUNT);
+      const embZ = new Float32Array(EMBER_COUNT);
+      const embSpeed = new Float32Array(EMBER_COUNT);
+      const embDrift = new Float32Array(EMBER_COUNT);
+      const embPhase = new Float32Array(EMBER_COUNT);
+      const embSize = new Float32Array(EMBER_COUNT);
+
+      for (let i = 0; i < EMBER_COUNT; i++) {
+        const a = rand() * Math.PI * 2;
+        const r = 0.35 + Math.pow(rand(), 0.7) * 2.65;
+        embX[i] = Math.cos(a) * r;
+        embZ[i] = Math.sin(a) * r;
+        embY0[i] = rand();
+        embSpeed[i] = 0.045 + rand() * 0.055;
+        embDrift[i] = 0.08 + rand() * 0.16;
+        embPhase[i] = rand() * Math.PI * 2;
+        embSize[i] = 1.0 + rand() * 1.25;
+      }
+
+      // ---- E. Curated Non-Overlapping Tree Hanging Album Slots ----
+      const TREE_ALBUM_SLOTS = [
+        { h: 0.17, phi: -0.92, rOut: 0.26 }, // 0: front-left lower
+        { h: 0.28, phi:  0.88, rOut: 0.26 }, // 1: front-right low-mid
+        { h: 0.43, phi: -0.78, rOut: 0.26 }, // 2: front-left mid
+        { h: 0.56, phi:  0.72, rOut: 0.26 }, // 3: front-right upper-mid
+        { h: 0.70, phi: -0.68, rOut: 0.25 }, // 4: front-left upper
+        { h: 0.21, phi:  2.72, rOut: 0.24 }, // 5: back-right lower
+        { h: 0.39, phi: -2.85, rOut: 0.24 }, // 6: back-left mid
+        { h: 0.62, phi:  2.58, rOut: 0.23 }  // 7: back-right upper
+      ];
+
+      /* ==============================================================
+       * 6. Responsive 3D Camera & Perspective Projection
+       * ============================================================== */
+      const CAM_Y = 2.22;
+      const CAM_Z = 8.65;
+      const LOOK_Y = 0.10;
+      const CAM_PITCH = Math.atan2(CAM_Y - LOOK_Y, CAM_Z);
+      const SIN_P = Math.sin(CAM_PITCH);
+      const COS_P = Math.cos(CAM_PITCH);
+
+      const projOut = { sx: 0, sy: 0, depth: 1, scale: 1 };
+
+      function getLayoutProfile() {
+        const isCompact = H <= 700;
+        const isWide = W >= 768;
+        let focal, centerYRatio;
+        if (paramOg) {
+          focal = Math.min(W * 0.55, H * 0.82);
+          centerYRatio = 0.44;
+        } else if (isWide) {
+          // Generous 1.35x widescreen presence on 1280x800+ displays
+          focal = Math.min(W * 0.76, H * 1.04);
+          centerYRatio = 0.455;
+        } else if (isCompact) {
+          focal = Math.min(W * 1.54, H * 0.77);
+          centerYRatio = 0.415;
+        } else {
+          focal = Math.min(W * 1.74, H * 0.805);
+          centerYRatio = 0.448;
+        }
+        return { isCompact, isWide, focal, centerY: H * centerYRatio };
+      }
+
+      let curLayout = getLayoutProfile();
+
+      function project(x, y, z, out) {
+        const dy = y - CAM_Y;
+        const dz = z - CAM_Z;
+        const depth = -dy * SIN_P - dz * COS_P;
+        if (depth <= 0.4) {
+          out.depth = -1;
+          return false;
+        }
+        const vy = dy * COS_P - dz * SIN_P;
+        const inv = curLayout.focal / depth;
+        out.sx = W * 0.5 + x * inv;
+        out.sy = curLayout.centerY - vy * inv;
+        out.depth = depth;
+        out.scale = inv;
+        return true;
+      }
+
+      /* ==============================================================
+       * 7. Application State & Choreographed Transitions
+       * ============================================================== */
+      const state = {
+        stage: initialStage,
+        time: isDeterministic ? paramT : 0,
+
+        boxToTree: initialStage === 'box' ? 0 : 1,
+        targetBoxToTree: initialStage === 'box' ? 0 : 1,
+        treeToPlanet: initialStage === 'planet' ? 1 : 0,
+        targetTreeToPlanet: initialStage === 'planet' ? 1 : 0,
+
+        // Act 1 2.0s gift box opening choreography (shiver -> burst -> rising fountain)
+        boxOpening: false,
+        boxOpenT: 0,
+
+        // Tree interactive 360 drag rotation
+        treeUserYaw: 0,
+        treeYawVel: 0,
+
+        // Planet album selection + spring vinyl slide-out
+        activeIndex: ((paramFocus % 8) + 8) % 8,
+        orbitPos: ((paramFocus % 8) + 8) % 8,
+        focusVinylPeek: initialStage === 'planet' ? 1 : 0,
+        vinylSlideAge: initialStage === 'planet' ? 1 : 0, // springs 0 -> 1 whenever activeIndex changes!
+
+        // Star celebratory sparkle burst
+        starBurstT: -1,
+
+        // Audio fade-in state
+        isPlaying: false,
+        audioFadeTimer: null,
+
+        // Interactive hitboxes
+        albumHitBoxes: [],
+        starHitBox: null,
+        boxHitBox: null,
+        modalAlbumIdx: ((paramFocus % 8) + 8) % 8
+      };
+
+      document.body.setAttribute('data-stage', state.stage);
+
+      /* ==============================================================
+       * 8. UI Sync Helpers (Kinetic Blur-Fade, Dots, Audio Fade, Modals)
+       * ============================================================== */
+      function triggerBlurFade(el) {
+        if (!el || isDeterministic || prefersReducedMotion) return;
+        el.classList.remove('is-blur-enter');
+        void el.offsetWidth;
+        el.classList.add('is-blur-enter');
+      }
+
+      function buildOrbitDots() {
+        const wrap = $('orbitDots');
+        wrap.innerHTML = '';
+        for (let i = 0; i < albums.length; i++) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'orbit-dot' + (i === state.activeIndex ? ' is-active' : '');
+          btn.setAttribute('role', 'tab');
+          btn.setAttribute('aria-selected', i === state.activeIndex ? 'true' : 'false');
+          btn.setAttribute('aria-label', `切换到第 ${i + 1} 张：${albums[i].title}`);
+          btn.addEventListener('click', () => selectPlanetAlbum(i));
+          wrap.appendChild(btn);
+        }
+      }
+
+      function syncPlanetHUD(animateText) {
+        const album = albums[state.activeIndex] || albums[0];
+        if (!album) return;
+        $('planetAlbumTitle').textContent = `《${album.title}》`;
+        $('planetAlbumMeta').textContent = `${album.year} · ${album.type || '专辑'}`;
+        $('planetAlbumCaption').textContent = getAlbumCaption(album);
+
+        if (animateText) {
+          triggerBlurFade($('planetCaptionInner'));
+        }
+
+        const dots = $('orbitDots').children;
+        for (let i = 0; i < dots.length; i++) {
+          const active = i === state.activeIndex;
+          dots[i].classList.toggle('is-active', active);
+          dots[i].setAttribute('aria-selected', active ? 'true' : 'false');
+        }
+      }
+
+      function selectPlanetAlbum(idx) {
+        const n = albums.length;
+        const next = ((idx % n) + n) % n;
+        const changed = next !== state.activeIndex;
+        state.activeIndex = next;
+        if (changed) {
+          state.vinylSlideAge = 0; // trigger silky spring slide-out of the glossy vinyl disc!
+        }
+        syncPlanetHUD(changed);
+      }
+
+      function stepPlanetAlbum(delta) {
+        selectPlanetAlbum(state.activeIndex + delta);
+      }
+
+      function syncMusicUI() {
+        const btn = $('musicBtn');
+        btn.classList.toggle('is-playing', state.isPlaying);
+        btn.setAttribute('aria-pressed', state.isPlaying ? 'true' : 'false');
+        $('musicIconOn').style.display = state.isPlaying ? 'block' : 'none';
+        $('musicIconOff').style.display = state.isPlaying ? 'none' : 'block';
+      }
+
+      function fadeInAudio() {
+        if (state.audioFadeTimer) {
+          clearInterval(state.audioFadeTimer);
+          state.audioFadeTimer = null;
+        }
+        const duration = 1200;
+        const start = performance.now();
+        bgmAudio.volume = 0;
+        state.audioFadeTimer = setInterval(() => {
+          const p = clamp((performance.now() - start) / duration, 0, 1);
+          bgmAudio.volume = easeOutCubic(p) * TARGET_BGM_VOL;
+          if (p >= 1) {
+            clearInterval(state.audioFadeTimer);
+            state.audioFadeTimer = null;
+          }
+        }, 40);
+      }
+
+      function tryPlayBgm(withFade) {
+        if (!CFG.bgmSrc) return;
+        if (withFade) bgmAudio.volume = 0;
+        const p = bgmAudio.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            state.isPlaying = true;
+            syncMusicUI();
+            if (withFade) fadeInAudio();
+            else bgmAudio.volume = TARGET_BGM_VOL;
+          }).catch(() => {
+            state.isPlaying = false;
+            syncMusicUI();
+          });
+        } else {
+          state.isPlaying = !bgmAudio.paused;
+          syncMusicUI();
+          if (state.isPlaying && withFade) fadeInAudio();
+        }
+      }
+
+      function toggleMusic() {
+        if (!CFG.bgmSrc) return;
+        if (bgmAudio.paused) {
+          tryPlayBgm(true);
+        } else {
+          if (state.audioFadeTimer) {
+            clearInterval(state.audioFadeTimer);
+            state.audioFadeTimer = null;
+          }
+          bgmAudio.pause();
+          state.isPlaying = false;
+          syncMusicUI();
+        }
+      }
+
+      function openAlbumModal(idx) {
+        const n = albums.length;
+        state.modalAlbumIdx = ((idx % n) + n) % n;
+        const album = albums[state.modalAlbumIdx];
+        if (!album) return;
+        $('modalCoverImg').src = `./covers/${album.file}`;
+        $('modalCoverImg').alt = `《${album.title}》专辑封面`;
+        $('modalAlbumTitle').textContent = `《${album.title}》`;
+        $('modalAlbumMeta').textContent = `${album.year} · ${album.type || '专辑'}`;
+        $('modalAlbumCaption').textContent = getAlbumCaption(album);
+        $('modalCounter').textContent = `${String(state.modalAlbumIdx + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}`;
+        const modal = $('albumModal');
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeAlbumModal() {
+        const modal = $('albumModal');
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+      }
+
+      function openLetterModal() {
+        if (!HAS_LETTER) return;
+        $('letterTitle').textContent = CFG.finalLetterTitle || '冬夜来信';
+        const to = typeof CFG.toName === 'string' ? CFG.toName.trim() : '';
+        const from = typeof CFG.fromName === 'string' ? CFG.fromName.trim() : '';
+        $('letterTo').textContent = to ? `致 ${to}：` : '见字如晤：';
+        $('letterBody').textContent = CFG.finalLetter.trim();
+        $('letterSign').textContent = from ? `—— ${from}` : '';
+        $('letterSign').style.display = from ? 'block' : 'none';
+        const modal = $('letterModal');
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeLetterModal() {
+        const modal = $('letterModal');
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+      }
+
+      function triggerOpenGiftBox() {
+        if (state.stage !== 'box' || state.boxOpening) return;
+        tryPlayBgm(true);
+        state.boxOpening = true;
+        state.boxOpenT = 0;
+      }
+
+      // WeChat WebView audio readiness hook
+      document.addEventListener('WeixinJSBridgeReady', () => {
+        if (bgmAudio && CFG.bgmSrc) bgmAudio.load();
+      }, false);
+
+      function setStage(nextStage) {
+        if (state.stage === nextStage && !state.boxOpening) return;
+        state.stage = nextStage;
+        document.body.setAttribute('data-stage', nextStage);
+
+        const subEl = $('heroSubtitle');
+        const nextSub = getSubtitleForStage(nextStage);
+        if (subEl.textContent !== nextSub) {
+          subEl.textContent = nextSub;
+          triggerBlurFade(subEl);
+        }
+
+        if (nextStage === 'box') {
+          state.targetBoxToTree = 0;
+          state.targetTreeToPlanet = 0;
+        } else if (nextStage === 'tree') {
+          state.targetBoxToTree = 1;
+          state.targetTreeToPlanet = 0;
+        } else if (nextStage === 'planet') {
+          state.targetBoxToTree = 1;
+          state.targetTreeToPlanet = 1;
+          state.vinylSlideAge = 0;
+          syncPlanetHUD(true);
+        }
+      }
+
+      /* ==============================================================
+       * 9. Drawing Primitives: Sky, Gift Box, Tree Star, Filaments, Vinyl
+       * ============================================================== */
+      function drawBackdrop(t) {
+        const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+        bgGrad.addColorStop(0.0, '#060407');
+        bgGrad.addColorStop(0.46, '#0d070a');
+        bgGrad.addColorStop(0.68, '#190f0b');
+        bgGrad.addColorStop(0.84, '#110a08');
+        bgGrad.addColorStop(1.0, '#070507');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Warm sunset-amber horizon breath behind the spiral vortex (full canvas fill so ZERO horizontal edge!)
+        const horGrad = ctx.createRadialGradient(W * 0.5, H * 0.64, 8, W * 0.5, H * 0.64, Math.max(W, H) * 0.72);
+        horGrad.addColorStop(0.0, 'rgba(176, 92, 38, 0.19)');
+        horGrad.addColorStop(0.45, 'rgba(116, 54, 24, 0.09)');
+        horGrad.addColorStop(0.82, 'rgba(42, 19, 12, 0.02)');
+        horGrad.addColorStop(1.0, 'rgba(18, 10, 8, 0)');
+        ctx.fillStyle = horGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        for (let i = 0; i < SKY_COUNT; i++) {
+          const tw = 0.58 + 0.42 * Math.sin(t * (1.1 + (i % 5) * 0.35) + skyP[i]);
+          const alpha = skyA[i] * tw;
+          ctx.fillStyle = `rgba(${PALETTE_RGB[skyC[i]]},${alpha.toFixed(3)})`;
+          ctx.fillRect(skyX[i] * W, skyY[i] * H, skyS[i], skyS[i]);
+        }
+
+        // Subtle distant "万家灯火" warm window glints along dusk horizon
+        for (let i = 0; i < HORIZON_COUNT; i++) {
+          const tw = 0.68 + 0.32 * Math.sin(t * 0.75 + horP[i]);
+          const alpha = horA[i] * tw;
+          ctx.fillStyle = `rgba(248, 186, 96, ${alpha.toFixed(3)})`;
+          ctx.fillRect(horX[i] * W, horY[i] * H, horS[i], horS[i]);
+        }
+        ctx.restore();
+      }
+
+      /* ---- 3D Sculpted Burgundy Velvet & Champagne-Gold Gift Box (Act 1) ---- */
+      function drawGiftBox3D(t, visibility, openT) {
+        if (visibility <= 0.01) {
+          state.boxHitBox = null;
+          return;
+        }
+        ctx.save();
+        ctx.globalAlpha = visibility;
+
+        // Anticipation shiver (0..0.28s) followed by lid burst (0.28..0.95s)
+        const shiverAmp = (openT > 0 && openT < 0.30) ? Math.sin((openT / 0.30) * Math.PI) * 0.065 : 0;
+        const shiverAngle = shiverAmp * Math.sin(openT * 62);
+        const lidProgress = openT > 0.24 ? clamp((openT - 0.24) / 0.62, 0, 1) : 0;
+
+        const yaw = 0.54 + Math.sin(t * 0.55) * 0.22 + shiverAngle + lidProgress * 0.48;
+        const bob = Math.sin(t * 1.45) * 0.07;
+        const centerY = -0.48 + bob;
+        const cyYaw = Math.cos(yaw), syYaw = Math.sin(yaw);
+
+        function toWorld(lx, ly, lz) {
+          return [
+            lx * cyYaw + lz * syYaw,
+            ly + centerY,
+            -lx * syYaw + lz * cyYaw
+          ];
+        }
+
+        // Grounded dark contact shadow + faint burgundy/gold mirror reflection on vortex floor
+        if (project(0, FLOOR_Y + 0.02, 0, projOut)) {
+          const poolR = projOut.scale * 1.72;
+          ctx.save();
+          ctx.translate(projOut.sx, projOut.sy);
+          ctx.scale(1.0, 0.34);
+
+          // Soft dark contact shadow right under the box base
+          const shGrad = ctx.createRadialGradient(0, 0, 2, 0, 0, poolR * 0.62);
+          shGrad.addColorStop(0.0, `rgba(2, 1, 2, ${(0.72 * visibility).toFixed(3)})`);
+          shGrad.addColorStop(0.60, `rgba(4, 2, 3, ${(0.34 * visibility).toFixed(3)})`);
+          shGrad.addColorStop(1.0, 'rgba(4, 2, 3, 0)');
+          ctx.fillStyle = shGrad;
+          ctx.beginPath();
+          ctx.arc(0, 0, poolR * 0.62, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Warm amber candlelight reflection pool + faint burgundy sheen
+          ctx.globalCompositeOperation = 'lighter';
+          const poolGrad = ctx.createRadialGradient(0, 0, 2, 0, 0, poolR);
+          poolGrad.addColorStop(0.0, `rgba(248, 198, 108, ${(0.22 * visibility).toFixed(3)})`);
+          poolGrad.addColorStop(0.32, `rgba(176, 62, 68, ${(0.12 * visibility).toFixed(3)})`);
+          poolGrad.addColorStop(0.68, `rgba(166, 86, 38, ${(0.05 * visibility).toFixed(3)})`);
+          poolGrad.addColorStop(1.0, 'rgba(0,0,0,0)');
+          ctx.fillStyle = poolGrad;
+          ctx.beginPath();
+          ctx.arc(0, 0, poolR, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        function projVerts(pts) {
+          const out = [];
+          for (let i = 0; i < pts.length; i++) {
+            const w = toWorld(pts[i][0], pts[i][1], pts[i][2]);
+            const p = { sx: 0, sy: 0, depth: 0, scale: 0 };
+            if (!project(w[0], w[1], w[2], p)) return null;
+            out.push(p);
+          }
+          return out;
+        }
+
+        function faceSignedArea(v) {
+          return (v[1].sx - v[0].sx) * (v[2].sy - v[0].sy) - (v[1].sy - v[0].sy) * (v[2].sx - v[0].sx);
+        }
+
+        function fillPoly(v, fillStyle, strokeStyle, lineWidth) {
+          ctx.beginPath();
+          ctx.moveTo(v[0].sx, v[0].sy);
+          for (let i = 1; i < v.length; i++) ctx.lineTo(v[i].sx, v[i].sy);
+          ctx.closePath();
+          ctx.fillStyle = fillStyle;
+          ctx.fill();
+          if (strokeStyle) {
+            ctx.strokeStyle = strokeStyle;
+            ctx.lineWidth = lineWidth || 1;
+            ctx.stroke();
+          }
+        }
+
+        function drawBoxPart(hx, yBot, yTop, hz, ribbonHalf, isLid, liftY, tiltBack) {
+          function xform(x, y, z) {
+            let py = y, pz = z;
+            if (isLid && tiltBack > 0.001) {
+              const pivY = yBot;
+              const pivZ = -hz;
+              const dy = py - pivY;
+              const dz = pz - pivZ;
+              const ct = Math.cos(-tiltBack), st = Math.sin(-tiltBack);
+              py = pivY + dy * ct - dz * st;
+              pz = pivZ + dy * st + dz * ct;
+            }
+            return [x, py + liftY, pz];
+          }
+
+          const faces = [
+            {
+              pts: [xform(-hx, yBot, hz), xform(hx, yBot, hz), xform(hx, yTop, hz), xform(-hx, yTop, hz)],
+              ribbon: [xform(-ribbonHalf, yBot, hz + 0.004), xform(ribbonHalf, yBot, hz + 0.004), xform(ribbonHalf, yTop, hz + 0.004), xform(-ribbonHalf, yTop, hz + 0.004)],
+              lit: 1.0,
+              type: 'side'
+            },
+            {
+              pts: [xform(hx, yBot, -hz), xform(-hx, yBot, -hz), xform(-hx, yTop, -hz), xform(hx, yTop, -hz)],
+              ribbon: [xform(ribbonHalf, yBot, -hz - 0.004), xform(-ribbonHalf, yBot, -hz - 0.004), xform(-ribbonHalf, yTop, -hz - 0.004), xform(ribbonHalf, yTop, -hz - 0.004)],
+              lit: 0.45,
+              type: 'side'
+            },
+            {
+              pts: [xform(hx, yBot, hz), xform(hx, yBot, -hz), xform(hx, yTop, -hz), xform(hx, yTop, hz)],
+              ribbon: [xform(hx + 0.004, yBot, ribbonHalf), xform(hx + 0.004, yBot, -ribbonHalf), xform(hx + 0.004, yTop, -ribbonHalf), xform(hx + 0.004, yTop, ribbonHalf)],
+              lit: 0.56,
+              type: 'side'
+            },
+            {
+              pts: [xform(-hx, yBot, -hz), xform(-hx, yBot, hz), xform(-hx, yTop, hz), xform(-hx, yTop, -hz)],
+              ribbon: [xform(-hx - 0.004, yBot, -ribbonHalf), xform(-hx - 0.004, yBot, ribbonHalf), xform(-hx - 0.004, yTop, ribbonHalf), xform(-hx - 0.004, yTop, -ribbonHalf)],
+              lit: 0.88,
+              type: 'side'
+            },
+            {
+              pts: [xform(-hx, yTop, hz), xform(hx, yTop, hz), xform(hx, yTop, -hz), xform(-hx, yTop, -hz)],
+              ribbonA: [xform(-ribbonHalf, yTop + 0.004, hz), xform(ribbonHalf, yTop + 0.004, hz), xform(ribbonHalf, yTop + 0.004, -hz), xform(-ribbonHalf, yTop + 0.004, -hz)],
+              ribbonB: [xform(-hx, yTop + 0.005, ribbonHalf), xform(hx, yTop + 0.005, ribbonHalf), xform(hx, yTop + 0.005, -ribbonHalf), xform(-hx, yTop + 0.005, -ribbonHalf)],
+              lit: 1.15,
+              type: 'top'
+            }
+          ];
+
+          const drawable = [];
+          for (let i = 0; i < faces.length; i++) {
+            const f = faces[i];
+            const pv = projVerts(f.pts);
+            if (!pv) continue;
+            if (faceSignedArea(pv) >= 0) continue;
+            const avgD = (pv[0].depth + pv[1].depth + pv[2].depth + pv[3].depth) * 0.25;
+            drawable.push({ f, pv, avgD });
+          }
+
+          drawable.sort((a, b) => b.avgD - a.avgD);
+
+          for (let i = 0; i < drawable.length; i++) {
+            const { f, pv } = drawable[i];
+            const grad = ctx.createLinearGradient(pv[3].sx, pv[3].sy, pv[1].sx, pv[1].sy);
+            if (f.type === 'top') {
+              grad.addColorStop(0.0, '#7c1e2f');
+              grad.addColorStop(0.55, '#591321');
+              grad.addColorStop(1.0, '#3e0c16');
+            } else if (f.lit > 0.8) {
+              grad.addColorStop(0.0, isLid ? '#761d2d' : '#671726');
+              grad.addColorStop(0.65, isLid ? '#52111d' : '#450e19');
+              grad.addColorStop(1.0, '#2f0810');
+            } else {
+              grad.addColorStop(0.0, isLid ? '#4d101b' : '#400c16');
+              grad.addColorStop(1.0, '#20050b');
+            }
+
+            fillPoly(pv, grad, isLid ? 'rgba(255, 224, 158, 0.44)' : 'rgba(246, 206, 138, 0.30)', isLid ? 1.05 : 0.85);
+
+            if (!isLid && f.type === 'side') {
+              // Subtle contact shadow + warm breathing golden light leaking from lid seam
+              const shadowBand = [
+                { sx: pv[3].sx, sy: pv[3].sy },
+                { sx: pv[2].sx, sy: pv[2].sy },
+                { sx: pv[2].sx + (pv[1].sx - pv[2].sx) * 0.14, sy: pv[2].sy + (pv[1].sy - pv[2].sy) * 0.14 },
+                { sx: pv[3].sx + (pv[0].sx - pv[3].sx) * 0.14, sy: pv[3].sy + (pv[0].sy - pv[3].sy) * 0.14 }
+              ];
+              fillPoly(shadowBand, 'rgba(10, 2, 4, 0.42)');
+
+              const seamPulse = 0.52 + 0.24 * Math.sin(t * 2.0);
+              ctx.save();
+              ctx.globalCompositeOperation = 'lighter';
+              ctx.strokeStyle = `rgba(255, 226, 158, ${(0.42 * seamPulse).toFixed(3)})`;
+              ctx.lineWidth = 1.6;
+              ctx.beginPath();
+              ctx.moveTo(pv[3].sx, pv[3].sy);
+              ctx.lineTo(pv[2].sx, pv[2].sy);
+              ctx.stroke();
+              ctx.restore();
+            }
+
+            function drawRibbonQuad(pts3d) {
+              const rv = projVerts(pts3d);
+              if (!rv) return;
+              const rg = ctx.createLinearGradient(rv[0].sx, rv[0].sy, rv[2].sx, rv[2].sy);
+              if (f.lit > 0.8 || f.type === 'top') {
+                rg.addColorStop(0.0, '#d69c48');
+                rg.addColorStop(0.35, '#fae0a4');
+                rg.addColorStop(0.55, '#fff4d4');
+                rg.addColorStop(0.82, '#e2ab55');
+                rg.addColorStop(1.0, '#b97e32');
+              } else {
+                rg.addColorStop(0.0, '#9e6c2b');
+                rg.addColorStop(0.5, '#d7a252');
+                rg.addColorStop(1.0, '#7c501d');
+              }
+              fillPoly(rv, rg, 'rgba(255, 244, 212, 0.45)', 0.7);
+            }
+
+            if (f.type === 'side') {
+              drawRibbonQuad(f.ribbon);
+            } else {
+              drawRibbonQuad(f.ribbonA);
+              drawRibbonQuad(f.ribbonB);
+            }
+          }
+        }
+
+        // Golden light fountain bursting out as box opens
+        if (openT > 0.05) {
+          const glowPos = toWorld(0, 0.24, 0);
+          if (project(glowPos[0], glowPos[1], glowPos[2], projOut)) {
+            const burst = clamp(openT / 0.72, 0, 1);
+            const gr = projOut.scale * (0.65 + burst * 2.1);
+            const g = ctx.createRadialGradient(projOut.sx, projOut.sy, 2, projOut.sx, projOut.sy, gr);
+            g.addColorStop(0, `rgba(255, 248, 224, ${(0.88 * burst).toFixed(3)})`);
+            g.addColorStop(0.4, `rgba(248, 190, 92, ${(0.48 * burst).toFixed(3)})`);
+            g.addColorStop(1, 'rgba(248, 190, 92, 0)');
+            ctx.save();
+            ctx.globalCompositeOperation = 'lighter';
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(projOut.sx, projOut.sy, gr, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+
+        drawBoxPart(0.76, -0.62, 0.36, 0.76, 0.135, false, 0, 0);
+
+        const lidLift = easeOutCubic(lidProgress) * 0.85;
+        const lidTilt = easeOutCubic(lidProgress) * 0.82;
+        drawBoxPart(0.82, 0.30, 0.60, 0.82, 0.142, true, lidLift, lidTilt);
+
+        // Sculptural champagne-gold satin bow atop the lid
+        const bowBase = toWorld(0, 0.63 + lidLift, 0);
+        if (project(bowBase[0], bowBase[1], bowBase[2], projOut)) {
+          const bx = projOut.sx;
+          const by = projOut.sy;
+          const u = projOut.scale * 0.52;
+
+          ctx.save();
+          ctx.translate(bx, by);
+          ctx.rotate(Math.sin(t * 0.55) * 0.04 + shiverAngle * 0.4);
+
+          const drawBowLoop = (dir, rx, ry, rotDeg, bright) => {
+            ctx.save();
+            ctx.rotate(dir * rotDeg * Math.PI / 180);
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.bezierCurveTo(dir * rx * 0.55, -ry * 1.45, dir * rx * 1.42, -ry * 0.85, dir * rx * 1.15, -ry * 0.08);
+            ctx.bezierCurveTo(dir * rx * 0.95, ry * 0.35, dir * rx * 0.32, ry * 0.22, 0, 0);
+            ctx.closePath();
+            const bg = ctx.createLinearGradient(0, -ry, dir * rx, ry * 0.3);
+            if (bright) {
+              bg.addColorStop(0.0, '#fff4d4');
+              bg.addColorStop(0.45, '#f2c879');
+              bg.addColorStop(1.0, '#b57b30');
+            } else {
+              bg.addColorStop(0.0, '#e8bc6c');
+              bg.addColorStop(1.0, '#8f5d20');
+            }
+            ctx.fillStyle = bg;
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(255, 246, 222, 0.65)';
+            ctx.lineWidth = 1.0;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(dir * rx * 0.22, -ry * 0.08);
+            ctx.quadraticCurveTo(dir * rx * 0.72, -ry * 0.52, dir * rx * 0.82, -ry * 0.12);
+            ctx.strokeStyle = 'rgba(104, 58, 16, 0.42)';
+            ctx.lineWidth = 1.3;
+            ctx.stroke();
+            ctx.restore();
+          };
+
+          drawBowLoop(-1, u * 0.66, u * 0.42, 34, false);
+          drawBowLoop(1, u * 0.66, u * 0.42, 34, false);
+          drawBowLoop(-1, u * 0.92, u * 0.52, 12, true);
+          drawBowLoop(1, u * 0.92, u * 0.52, 12, true);
+
+          ctx.beginPath();
+          ctx.moveTo(-u * 0.06, u * 0.06);
+          ctx.quadraticCurveTo(-u * 0.32, u * 0.36, -u * 0.52, u * 0.62);
+          ctx.lineTo(-u * 0.36, u * 0.66);
+          ctx.quadraticCurveTo(-u * 0.18, u * 0.38, u * 0.04, u * 0.1);
+          ctx.closePath();
+          ctx.fillStyle = '#e7b664';
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.moveTo(u * 0.06, u * 0.06);
+          ctx.quadraticCurveTo(u * 0.34, u * 0.34, u * 0.54, u * 0.58);
+          ctx.lineTo(u * 0.40, u * 0.64);
+          ctx.quadraticCurveTo(u * 0.20, u * 0.36, -u * 0.02, u * 0.1);
+          ctx.closePath();
+          ctx.fillStyle = '#cf9742';
+          ctx.fill();
+
+          const knotGrad = ctx.createRadialGradient(-u * 0.05, -u * 0.06, 1, 0, 0, u * 0.22);
+          knotGrad.addColorStop(0.0, '#fff9e6');
+          knotGrad.addColorStop(0.55, '#f2c87a');
+          knotGrad.addColorStop(1.0, '#a86e28');
+          ctx.beginPath();
+          ctx.ellipse(0, 0, u * 0.21, u * 0.16, 0, 0, Math.PI * 2);
+          ctx.fillStyle = knotGrad;
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(255, 246, 224, 0.7)';
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+
+          // Tamed satin sheen & dainty 4-point sparkle (no lightbulb blob!)
+          ctx.globalCompositeOperation = 'lighter';
+          ctx.globalAlpha = 0.42;
+          ctx.drawImage(SPRITES[0], -u * 0.19, -u * 0.19, u * 0.38, u * 0.38);
+          ctx.globalAlpha = 0.72;
+          ctx.strokeStyle = 'rgba(255, 250, 232, 0.85)';
+          ctx.lineWidth = 0.9;
+          ctx.beginPath();
+          ctx.moveTo(-u * 0.22, 0); ctx.lineTo(u * 0.22, 0);
+          ctx.moveTo(0, -u * 0.22); ctx.lineTo(0, u * 0.22);
+          ctx.stroke();
+          ctx.restore();
+
+          state.boxHitBox = { cx: bx, cy: by + projOut.scale * 0.55, r: projOut.scale * 1.15 };
+        }
+
+        ctx.restore();
+      }
+
+      /* ---- Incandescent Tree-Top Star (Act 2) ---- */
+      function drawTreeTopStar(t, alpha) {
+        if (alpha <= 0.01) {
+          state.starHitBox = null;
+          return;
+        }
+        if (!project(0, TREE_APEX_Y + 0.07, 0, projOut)) return;
+
+        const sx = projOut.sx;
+        const sy = projOut.sy;
+        const pulse = 0.90 + 0.14 * Math.sin(t * 2.4) + (HAS_LETTER ? 0.08 * Math.sin(t * 1.4) : 0);
+        const rBase = Math.max(17, projOut.scale * 0.36) * pulse;
+
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.globalAlpha = alpha;
+
+        const halo = ctx.createRadialGradient(sx, sy, 0, sx, sy, rBase * 1.52);
+        halo.addColorStop(0.0, 'rgba(255, 252, 240, 0.92)');
+        halo.addColorStop(0.20, 'rgba(252, 214, 138, 0.38)');
+        halo.addColorStop(0.55, 'rgba(226, 146, 64, 0.09)');
+        halo.addColorStop(1.0, 'rgba(226, 146, 64, 0)');
+        ctx.fillStyle = halo;
+        ctx.beginPath();
+        ctx.arc(sx, sy, rBase * 1.52, 0, Math.PI * 2);
+        ctx.fill();
+
+        function drawRay(angle, len, thick, rayAlpha) {
+          ctx.save();
+          ctx.translate(sx, sy);
+          ctx.rotate(angle);
+          const g = ctx.createLinearGradient(-len, 0, len, 0);
+          g.addColorStop(0.0, 'rgba(255, 240, 205, 0)');
+          g.addColorStop(0.44, `rgba(255, 244, 218, ${(rayAlpha * 0.72).toFixed(3)})`);
+          g.addColorStop(0.5, `rgba(255, 253, 246, ${rayAlpha.toFixed(3)})`);
+          g.addColorStop(0.56, `rgba(255, 244, 218, ${(rayAlpha * 0.72).toFixed(3)})`);
+          g.addColorStop(1.0, 'rgba(255, 240, 205, 0)');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.moveTo(-len, 0);
+          ctx.quadraticCurveTo(0, -thick, len, 0);
+          ctx.quadraticCurveTo(0, thick, -len, 0);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        drawRay(0, rBase * 1.38, 1.85, 0.95);
+        drawRay(Math.PI * 0.5, rBase * 1.56, 1.95, 0.95);
+        drawRay(Math.PI * 0.25, rBase * 0.72, 1.15, 0.62);
+        drawRay(-Math.PI * 0.25, rBase * 0.72, 1.15, 0.62);
+
+        ctx.fillStyle = '#fffdf8';
+        ctx.beginPath();
+        ctx.arc(sx, sy, 3.0 * pulse, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (state.starBurstT >= 0 && state.starBurstT < 1.2) {
+          const bp = state.starBurstT / 1.2;
+          ctx.globalAlpha = (1 - bp) * alpha;
+          for (let k = 0; k < 24; k++) {
+            const ang = (k / 24) * Math.PI * 2 + bp * 0.6;
+            const dist = rBase * (0.5 + easeOutCubic(bp) * 3.8) * (0.75 + (k % 3) * 0.16);
+            const px = sx + Math.cos(ang) * dist;
+            const py = sy + Math.sin(ang) * dist + bp * bp * 28;
+            ctx.fillStyle = k % 2 === 0 ? '#fff6df' : '#f4c26c';
+            ctx.fillRect(px - 1, py - 1, 2.2, 2.2);
+          }
+        }
+
+        ctx.restore();
+        state.starHitBox = { cx: sx, cy: sy, r: Math.max(30, rBase * 1.35) };
+      }
+
+      /* ---- Refined Spiral Tree Ribbon Core (Act 2, tucked seamlessly into vortex) ---- */
+      function drawTreeRibbonCurve(rotY, alpha) {
+        if (alpha <= 0.02) return;
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        const steps = 190;
+        let prev = null;
+
+        for (let i = 0; i <= steps; i++) {
+          const u = i / steps;
+          const h = 0.015 + u * 0.965;
+          const theta = u * 5.35 * Math.PI * 2 + rotY;
+          const baseEase = 0.68 + 0.32 * easeOutCubic(clamp(u / 0.14, 0, 1));
+          const r = treeRadiusAt(h) * 1.015 * baseEase;
+          const wx = Math.sin(theta) * r;
+          const wy = TREE_BASE_Y + h * TREE_HEIGHT;
+          const wz = Math.cos(theta) * r;
+          const cur = { sx: 0, sy: 0, depth: 0, scale: 0, z: wz };
+          if (!project(wx, wy, wz, cur)) {
+            prev = null;
+            continue;
+          }
+          if (prev) {
+            const frontness = clamp((wz + 1.6) / 3.2, 0.16, 1.0);
+            const endFade = clamp(u / 0.12, 0, 1) * clamp((1 - u) / 0.06, 0, 1);
+            const segAlpha = alpha * endFade * (0.06 + frontness * 0.20);
+            if (segAlpha > 0.008) {
+              ctx.strokeStyle = `rgba(255, 232, 180, ${segAlpha.toFixed(3)})`;
+              ctx.lineWidth = 0.55 + frontness * 0.65;
+              ctx.beginPath();
+              ctx.moveTo(prev.sx, prev.sy);
+              ctx.lineTo(cur.sx, cur.sy);
+              ctx.stroke();
+            }
+          }
+          prev = cur;
+        }
+        ctx.restore();
+      }
+
+      /* ---- Photorealistic Glossy Black 33rpm Vinyl Disc + Vintage Archival Sleeve ---- */
+      function drawRoundedRectPath(x, y, w, h, r) {
+        const rr = Math.min(r, w * 0.5, h * 0.5);
+        ctx.beginPath();
+        ctx.moveTo(x + rr, y);
+        ctx.arcTo(x + w, y, x + w, y + h, rr);
+        ctx.arcTo(x + w, y + h, x, y + h, rr);
+        ctx.arcTo(x, y + h, x, y, rr);
+        ctx.arcTo(x, y, x + w, y, rr);
+        ctx.closePath();
+      }
+
+      function drawGlossyVinylDisc(cx, cy, radius, spinAngle, alpha) {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.translate(cx, cy);
+
+        // Soft realistic elevation shadow behind vinyl disc
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.72)';
+        ctx.shadowBlur = 20;
+        ctx.shadowOffsetX = 4;
+        ctx.shadowOffsetY = 9;
+
+        // Deep pressed-lacquer vinyl body with subtle lead-in bevel
+        ctx.beginPath();
+        ctx.arc(0, 0, radius, 0, Math.PI * 2);
+        const discGrad = ctx.createRadialGradient(0, 0, radius * 0.18, 0, 0, radius);
+        discGrad.addColorStop(0.0, '#181415');
+        discGrad.addColorStop(0.37, '#110e0f'); // quiet dead-wax run-out band
+        discGrad.addColorStop(0.41, '#0b090a');
+        discGrad.addColorStop(0.92, '#141011');
+        discGrad.addColorStop(0.975, '#251e1c'); // outer beveled catch-light
+        discGrad.addColorStop(1.0, '#090708');
+        ctx.fillStyle = discGrad;
+        ctx.fill();
+
+        ctx.shadowColor = 'transparent';
+
+        // Subtle warm champagne rim highlight
+        ctx.strokeStyle = 'rgba(248, 220, 170, 0.28)';
+        ctx.lineWidth = 0.9;
+        ctx.stroke();
+
+        // Clipped anisotropic lacquer light reflections & crisp 22 concentric micro-grooves
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(0, 0, radius * 0.975, 0, Math.PI * 2);
+        ctx.clip();
+
+        // Primary diagonal specular light wedge (gentle shimmer as disc spins)
+        const sheenDrift = Math.sin(spinAngle * 0.7) * 0.055;
+        ctx.save();
+        ctx.rotate(-0.56 + sheenDrift);
+        const wedge1 = ctx.createLinearGradient(-radius, -radius * 0.34, radius, radius * 0.34);
+        wedge1.addColorStop(0.0, 'rgba(255, 242, 218, 0)');
+        wedge1.addColorStop(0.38, 'rgba(255, 240, 212, 0.04)');
+        wedge1.addColorStop(0.49, 'rgba(255, 244, 222, 0.22)');
+        wedge1.addColorStop(0.51, 'rgba(255, 248, 232, 0.24)');
+        wedge1.addColorStop(0.62, 'rgba(255, 240, 212, 0.04)');
+        wedge1.addColorStop(1.0, 'rgba(255, 242, 218, 0)');
+        ctx.fillStyle = wedge1;
+        ctx.fillRect(-radius, -radius, radius * 2, radius * 2);
+
+        // Secondary cross-reflected amber glint
+        ctx.rotate(Math.PI * 0.48);
+        const wedge2 = ctx.createLinearGradient(-radius, 0, radius, 0);
+        wedge2.addColorStop(0.0, 'rgba(244, 198, 122, 0)');
+        wedge2.addColorStop(0.47, 'rgba(244, 198, 122, 0.11)');
+        wedge2.addColorStop(0.53, 'rgba(244, 198, 122, 0)');
+        ctx.fillStyle = wedge2;
+        ctx.fillRect(-radius, -radius, radius * 2, radius * 2);
+        ctx.restore();
+
+        // 22 razor-fine concentric vinyl micro-grooves (with realistic track band gaps!)
+        const grooveCount = 22;
+        for (let g = 0; g < grooveCount; g++) {
+          if (g === 7 || g === 15) continue; // subtle inter-track shiny gap!
+          const gr = radius * (0.41 + (g / grooveCount) * 0.545);
+          ctx.beginPath();
+          ctx.arc(0, 0, gr, 0, Math.PI * 2);
+          ctx.strokeStyle = g % 3 === 0 ? 'rgba(255, 236, 198, 0.125)' : 'rgba(255, 234, 196, 0.05)';
+          ctx.lineWidth = 0.55;
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // Rotating deep burgundy-velvet & gold-foil center record label
+        ctx.save();
+        ctx.rotate(spinAngle);
+        const labelR = radius * 0.345;
+
+        // Subtle pressed lip around label
+        ctx.beginPath();
+        ctx.arc(0, 0, labelR + 1.2, 0, Math.PI * 2);
+        ctx.fillStyle = '#070506';
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(0, 0, labelR, 0, Math.PI * 2);
+        const labelGrad = ctx.createRadialGradient(-labelR * 0.28, -labelR * 0.28, 1, 0, 0, labelR);
+        labelGrad.addColorStop(0.0, '#932a3c');
+        labelGrad.addColorStop(0.62, '#601725');
+        labelGrad.addColorStop(1.0, '#3b0b15');
+        ctx.fillStyle = labelGrad;
+        ctx.fill();
+
+        // Dual gold-foil hairline rings on the label
+        ctx.strokeStyle = 'rgba(246, 206, 134, 0.78)';
+        ctx.lineWidth = 1.1;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(0, 0, labelR * 0.80, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(246, 206, 134, 0.34)';
+        ctx.lineWidth = 0.6;
+        ctx.stroke();
+
+        // Delicate rotating typographic cue arc on label
+        ctx.beginPath();
+        ctx.arc(0, 0, labelR * 0.58, -0.75, 0.75);
+        ctx.strokeStyle = 'rgba(255, 240, 208, 0.52)';
+        ctx.lineWidth = 0.85;
+        ctx.stroke();
+
+        // Crisp beveled spindle hole
+        ctx.beginPath();
+        ctx.arc(0, 0, radius * 0.052, 0, Math.PI * 2);
+        ctx.fillStyle = '#070507';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(246, 206, 134, 0.54)';
+        ctx.lineWidth = 0.7;
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.restore();
+      }
+
+      function drawVintageSleeve(albumIdx, cx, cy, coverSize, alpha, opts) {
+        opts = opts || {};
+        const img = coverImages[albumIdx];
+        const borderSide = Math.max(2.4, coverSize * 0.052);
+        const borderTop = borderSide;
+        const borderBot = opts.isHero ? Math.max(8, coverSize * 0.088) : Math.max(5.5, coverSize * 0.142);
+        const sleeveW = coverSize + borderSide * 2;
+        const sleeveH = coverSize + borderTop + borderBot;
+        const cornerR = opts.isHero ? 4.5 : 2.5;
+
+        const vinylPeek = opts.vinylPeek || 0;
+        // Optically center the combined sleeve + peeking vinyl ensemble horizontally
+        const opticalShiftX = vinylPeek > 0 ? -coverSize * 0.195 * vinylPeek : 0;
+
+        ctx.save();
+        ctx.translate(cx + opticalShiftX, cy);
+        if (opts.tilt) ctx.rotate(opts.tilt);
+
+        const x0 = -sleeveW * 0.5;
+        const y0 = -sleeveH * 0.5;
+
+        // Draw peeking glossy vinyl disc right behind the right sleeve opening
+        if (vinylPeek > 0.01) {
+          const discRadius = coverSize * 0.495;
+          const discOffsetX = sleeveW * 0.08 + coverSize * 0.44 * vinylPeek;
+          const discCenterY = -borderBot * 0.25;
+          drawGlossyVinylDisc(discOffsetX, discCenterY, discRadius, opts.vinylSpin || 0, alpha);
+
+          // Realistic soft contact shadow cast by the right edge of the matte paper sleeve onto the glossy vinyl!
+          ctx.save();
+          ctx.globalAlpha = alpha * Math.min(1, vinylPeek * 1.4);
+          const contactX = x0 + sleeveW;
+          const contactW = Math.max(10, coverSize * 0.11);
+          const contactGrad = ctx.createLinearGradient(contactX, 0, contactX + contactW, 0);
+          contactGrad.addColorStop(0.0, 'rgba(3, 1, 2, 0.72)');
+          contactGrad.addColorStop(0.45, 'rgba(3, 1, 2, 0.28)');
+          contactGrad.addColorStop(1.0, 'rgba(3, 1, 2, 0)');
+          ctx.fillStyle = contactGrad;
+          ctx.fillRect(contactX, y0 + 2, contactW, sleeveH - 4);
+          ctx.restore();
+        }
+
+        ctx.globalAlpha = alpha;
+
+        // Soft warm hearth glow behind hero vinyl showcase
+        if (opts.isHero) {
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+          const auraR = sleeveW * 0.90;
+          const aura = ctx.createRadialGradient(coverSize * 0.16, 0, sleeveW * 0.16, coverSize * 0.16, 0, auraR);
+          aura.addColorStop(0.0, 'rgba(248, 198, 114, 0.18)');
+          aura.addColorStop(0.55, 'rgba(218, 132, 62, 0.07)');
+          aura.addColorStop(1.0, 'rgba(218, 132, 62, 0)');
+          ctx.fillStyle = aura;
+          ctx.beginPath();
+          ctx.arc(coverSize * 0.16, 0, auraR, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Depth shadow beneath cream archival sleeve
+        ctx.shadowColor = 'rgba(3, 1, 2, 0.74)';
+        ctx.shadowBlur = opts.isHero ? 24 : 10;
+        ctx.shadowOffsetX = opts.isHero ? 6 : 0;
+        ctx.shadowOffsetY = opts.isHero ? 10 : 5;
+
+        // Warm matte archival cream vinyl jacket (distinct parchment tone for back-facing tree sleeves)
+        drawRoundedRectPath(x0, y0, sleeveW, sleeveH, cornerR);
+        const paperGrad = ctx.createLinearGradient(x0, y0, x0 + sleeveW, y0 + sleeveH);
+        if (opts.isTreeBack) {
+          paperGrad.addColorStop(0.0, '#d8c5a8');
+          paperGrad.addColorStop(0.6, '#c2ab8b');
+          paperGrad.addColorStop(1.0, '#a68d6c');
+        } else {
+          paperGrad.addColorStop(0.0, '#f9f1e4');
+          paperGrad.addColorStop(0.6, '#efe2cc');
+          paperGrad.addColorStop(1.0, '#dfd0b6');
+        }
+        ctx.fillStyle = paperGrad;
+        ctx.fill();
+
+        ctx.shadowColor = 'transparent';
+
+        // Delicate antique-gold hairline border + Magic UI traveling Border-Beam comet on hero sleeve
+        if (opts.isHero) {
+          ctx.strokeStyle = 'rgba(232, 188, 114, 0.42)';
+          ctx.lineWidth = 1.0;
+          ctx.stroke();
+
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+          const perim = (sleeveW + sleeveH) * 2;
+          const beamLen = perim * 0.22;
+          const beamOff = -(opts.shimmerT || 0) * 62;
+          drawRoundedRectPath(x0 - 0.5, y0 - 0.5, sleeveW + 1, sleeveH + 1, cornerR + 0.5);
+          ctx.setLineDash([beamLen, perim - beamLen]);
+          ctx.lineDashOffset = beamOff;
+          ctx.strokeStyle = 'rgba(255, 232, 174, 0.52)';
+          ctx.lineWidth = 2.6;
+          ctx.stroke();
+          ctx.setLineDash([beamLen * 0.46, perim - beamLen * 0.46]);
+          ctx.lineDashOffset = beamOff - beamLen * 0.24;
+          ctx.strokeStyle = 'rgba(255, 250, 232, 0.92)';
+          ctx.lineWidth = 1.25;
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.restore();
+        } else {
+          ctx.strokeStyle = opts.isTreeBack ? 'rgba(226, 188, 128, 0.36)' : 'rgba(242, 198, 122, 0.42)';
+          ctx.lineWidth = 0.75;
+          ctx.stroke();
+        }
+
+        // Inside square: authentic printed record back-sleeve for back-facing tree sleeves, or crisp cover art
+        const ix = x0 + borderSide;
+        const iy = y0 + borderTop;
+        ctx.save();
+        drawRoundedRectPath(ix, iy, coverSize, coverSize, opts.isHero ? 2 : 1.2);
+        ctx.clip();
+
+        if (opts.isTreeBack) {
+          // Authentic vintage cream record back sleeve with delicate printed tracklist rules (NEVER a blank gray box!)
+          const backBg = ctx.createLinearGradient(ix, iy, ix + coverSize, iy + coverSize);
+          backBg.addColorStop(0.0, '#cbb494');
+          backBg.addColorStop(1.0, '#ab9170');
+          ctx.fillStyle = backBg;
+          ctx.fillRect(ix, iy, coverSize, coverSize);
+
+          ctx.strokeStyle = 'rgba(78, 52, 32, 0.34)';
+          ctx.lineWidth = 0.75;
+          ctx.strokeRect(ix + coverSize * 0.10, iy + coverSize * 0.10, coverSize * 0.80, coverSize * 0.80);
+
+          // Tiny catalog seal dot + 4 staggered tracklist micro-lines
+          ctx.fillStyle = 'rgba(116, 46, 38, 0.52)';
+          ctx.beginPath();
+          ctx.arc(ix + coverSize * 0.50, iy + coverSize * 0.26, Math.max(1.6, coverSize * 0.055), 0, Math.PI * 2);
+          ctx.fill();
+
+          const lineWidths = [0.52, 0.44, 0.56, 0.38];
+          ctx.fillStyle = 'rgba(66, 44, 28, 0.42)';
+          for (let li = 0; li < lineWidths.length; li++) {
+            const lw = coverSize * lineWidths[li];
+            const ly = iy + coverSize * (0.44 + li * 0.115);
+            ctx.fillRect(ix + (coverSize - lw) * 0.5, ly, lw, Math.max(0.9, coverSize * 0.028));
+          }
+        } else if (img && img.complete && img.naturalWidth > 0) {
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
+          ctx.drawImage(img, ix, iy, coverSize, coverSize);
+        } else {
+          const ph = ctx.createLinearGradient(ix, iy, ix + coverSize, iy + coverSize);
+          ph.addColorStop(0, '#3a1b18');
+          ph.addColorStop(1, '#1d100e');
+          ctx.fillStyle = ph;
+          ctx.fillRect(ix, iy, coverSize, coverSize);
+        }
+
+        // Subtle warm atmospheric mist veil on distant back-orbit planet sleeves (clear depth hierarchy)
+        if (opts.recede && opts.recede > 0.02) {
+          ctx.fillStyle = `rgba(18, 10, 8, ${(opts.recede * 0.46).toFixed(3)})`;
+          ctx.fillRect(ix, iy, coverSize, coverSize);
+        }
+
+        ctx.strokeStyle = 'rgba(20, 12, 8, 0.22)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(ix + 0.5, iy + 0.5, coverSize - 1, coverSize - 1);
+        ctx.restore();
+
+        // Subtle archival catalog micro-rule in bottom cream margin
+        if (coverSize >= 36) {
+          const ruleY = iy + coverSize + borderBot * 0.54;
+          ctx.fillStyle = 'rgba(116, 86, 56, 0.40)';
+          ctx.fillRect(ix + coverSize * 0.24, ruleY - 0.5, coverSize * 0.52, 0.9);
+        }
+
+        // Gleaming brass pin at top-center for Act 2 hanging ornaments
+        if (opts.brassPin) {
+          const pinY = y0 + borderTop * 0.52;
+          ctx.beginPath();
+          ctx.arc(0, pinY, Math.max(1.8, coverSize * 0.045), 0, Math.PI * 2);
+          const pinGrad = ctx.createRadialGradient(-0.6, pinY - 0.6, 0.2, 0, pinY, Math.max(2.0, coverSize * 0.05));
+          pinGrad.addColorStop(0.0, '#fff7df');
+          pinGrad.addColorStop(0.55, '#e8b662');
+          pinGrad.addColorStop(1.0, '#8d5b20');
+          ctx.fillStyle = pinGrad;
+          ctx.fill();
+        }
+
+        ctx.restore();
+
+        return {
+          idx: albumIdx,
+          x: cx + opticalShiftX - sleeveW * 0.5,
+          y: cy - sleeveH * 0.5,
+          w: sleeveW + (vinylPeek > 0 ? coverSize * 0.46 * vinylPeek : 0),
+          h: sleeveH
+        };
+      }
+
+      /* ---- Gold-Leaf Particle Filament (Act 2 Hanging Thread) ---- */
+      function drawGoldFilament(x1, y1, x2, y2, t, idx, alpha) {
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+
+        const midX = (x1 + x2) * 0.5 + Math.sin(t * 1.4 + idx * 1.3) * 1.8;
+        const midY = (y1 + y2) * 0.5;
+
+        const grad = ctx.createLinearGradient(x1, y1, x2, y2);
+        grad.addColorStop(0.0, `rgba(255, 240, 200, ${(0.22 * alpha).toFixed(3)})`);
+        grad.addColorStop(0.45, `rgba(246, 202, 120, ${(0.72 * alpha).toFixed(3)})`);
+        grad.addColorStop(1.0, `rgba(255, 244, 214, ${(0.88 * alpha).toFixed(3)})`);
+
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 0.85;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.quadraticCurveTo(midX, midY, x2, y2);
+        ctx.stroke();
+
+        const beads = 8;
+        for (let b = 0; b <= beads; b++) {
+          const u = b / beads;
+          const inv = 1 - u;
+          const bx = inv * inv * x1 + 2 * inv * u * midX + u * u * x2;
+          const by = inv * inv * y1 + 2 * inv * u * midY + u * u * y2;
+          const tw = 0.52 + 0.48 * Math.sin(t * 3.1 + idx * 1.9 + b * 0.9);
+          const ba = alpha * (0.42 + 0.54 * tw);
+          const sz = (b === 0 || b === beads) ? 2.1 : (1.1 + (b % 2) * 0.45);
+          ctx.fillStyle = `rgba(255, 236, 188, ${ba.toFixed(3)})`;
+          ctx.fillRect(bx - sz * 0.5, by - sz * 0.5, sz, sz);
+        }
+
+        ctx.restore();
+      }
+
+      /* ==============================================================
+       * 10. Main 3D Render Pipeline
+       * ============================================================== */
+      const projX = new Float32Array(MAIN_COUNT);
+      const projY = new Float32Array(MAIN_COUNT);
+      const projZ = new Float32Array(MAIN_COUNT);
+      const projSz = new Float32Array(MAIN_COUNT);
+      const projAl = new Float32Array(MAIN_COUNT);
+      const projCl = new Uint8Array(MAIN_COUNT);
+      const projVis = new Uint8Array(MAIN_COUNT);
+
+      function renderFrame() {
+        curLayout = getLayoutProfile();
+        const t = state.time;
+        const bt = easeInOutCubic(clamp(state.boxToTree, 0, 1));
+        const tp = easeInOutCubic(clamp(state.treeToPlanet, 0, 1));
+
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+        // 1. Charcoal-Espresso Sky + Sunset Horizon Whisper + Stars
+        drawBackdrop(t);
+
+        // 2. Sweeping 4-Arm Archimedean Golden-Amber Spiral Vortex Floor
+        const floorSpin = t * 0.085;
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        for (let i = 0; i < FLOOR_COUNT; i++) {
+          const r = flR[i];
+          const ang = flAng[i] - floorSpin * (1.0 / (0.65 + r * 0.18));
+          const wx = Math.cos(ang) * r;
+          const wz = Math.sin(ang) * r;
+          const wy = FLOOR_Y + flYOff[i];
+
+          if (!project(wx, wy, wz, projOut)) continue;
+          const sx = projOut.sx;
+          const sy = projOut.sy;
+          if (sx < -6 || sx > W + 6 || sy < -6 || sy > H + 6) continue;
+
+          const tw = 0.66 + 0.34 * Math.sin(t * 2.1 + flPhase[i]);
+          const depthAtten = clamp(8.8 / projOut.depth, 0.52, 1.38);
+          const alpha = clamp(flBright[i] * tw * depthAtten * 0.88, 0.05, 0.96);
+          const sz = flSize[i] * clamp(depthAtten * 0.88, 0.55, 1.42);
+
+          if (flIsHero[i]) {
+            const sp = SPRITES[flColor[i] <= 1 ? flColor[i] : 2];
+            const d = sz * 4.4;
+            ctx.globalAlpha = alpha * 0.82;
+            ctx.drawImage(sp, sx - d * 0.5, sy - d * 0.5, d, d);
+            ctx.globalAlpha = 1;
+          } else {
+            ctx.fillStyle = `rgba(${PALETTE_RGB[flColor[i]]},${alpha.toFixed(3)})`;
+            ctx.fillRect(sx - sz * 0.5, sy - sz * 0.5, sz, sz);
+          }
+        }
+        ctx.restore();
+
+        // 3. Project all 14,400 Morphable Constellation Particles
+        const treeAutoYaw = (t - 3.0) * 0.20 + state.treeUserYaw;
+        const cosTY = Math.cos(treeAutoYaw), sinTY = Math.sin(treeAutoYaw);
+        const morphArc = Math.sin(tp * Math.PI);
+        const openArc = Math.sin(bt * Math.PI);
+
+        for (let i = 0; i < MAIN_COUNT; i++) {
+          let x1 = 0, y1 = 0, z1 = 0;
+          if (bt < 0.999) {
+            const a = bxAng[i] + t * bxSpeed[i];
+            x1 = Math.cos(a) * bxR[i];
+            y1 = bxY[i] + Math.sin(t * 0.9 + pPhase[i]) * 0.06;
+            z1 = Math.sin(a) * bxR[i];
+          }
+
+          let x2 = 0, y2 = 0, z2 = 0;
+          if (bt > 0.001 && tp < 0.999) {
+            const tx = treeX[i];
+            const tz = treeZ[i];
+            x2 = tx * cosTY - tz * sinTY;
+            y2 = treeY[i];
+            z2 = tx * sinTY + tz * cosTY;
+          }
+
+          let x3 = 0, y3 = 0, z3 = 0;
+          if (tp > 0.001) {
+            const ang = plLocalAng[i] + (t - 3.0) * plOrbitSpeed[i];
+            const lr = plLocalR[i];
+            const lx = Math.cos(ang) * lr;
+            const lz = Math.sin(ang) * lr;
+            const ly = plLocalY[i];
+            const yTilt = ly * COS_TX - lz * SIN_TX;
+            const zTilt = ly * SIN_TX + lz * COS_TX;
+            x3 = lx * COS_TZ - yTilt * SIN_TZ;
+            y3 = lx * SIN_TZ + yTilt * COS_TZ + PLANET_CY;
+            z3 = zTilt;
+          }
+
+          let wx, wy, wz;
+          if (tp <= 0.001) {
+            wx = x1 + (x2 - x1) * bt;
+            wy = y1 + (y2 - y1) * bt;
+            wz = z1 + (z2 - z1) * bt;
+            if (openArc > 0.001) {
+              // Upward golden helical fountain burst from opened burgundy gift box!
+              const sw = openArc * (1.2 + pSeed[i] * 1.8);
+              const cS = Math.cos(sw), sS = Math.sin(sw);
+              const nx = wx * cS - wz * sS;
+              const nz = wx * sS + wz * cS;
+              wx = nx;
+              wz = nz;
+              wy += openArc * (0.28 + pSeed[i] * 0.65);
+            }
+          } else {
+            wx = x2 + (x3 - x2) * tp;
+            wy = y2 + (y3 - y2) * tp;
+            wz = z2 + (z3 - z2) * tp;
+            if (morphArc > 0.001) {
+              const sw = morphArc * (1.25 + pSeed[i] * 1.5);
+              const cS = Math.cos(sw), sS = Math.sin(sw);
+              const nx = wx * cS - wz * sS;
+              const nz = wx * sS + wz * cS;
+              wx = nx;
+              wz = nz;
+            }
+          }
+
+          if (!project(wx, wy, wz, projOut)) {
+            projVis[i] = 0;
+            continue;
+          }
+          const sx = projOut.sx;
+          const sy = projOut.sy;
+          if (sx < -12 || sx > W + 12 || sy < -12 || sy > H + 12) {
+            projVis[i] = 0;
+            continue;
+          }
+
+          projVis[i] = 1;
+          projX[i] = sx;
+          projY[i] = sy;
+          projZ[i] = wz;
+
+          const tw = 0.62 + 0.38 * Math.sin(t * (2.2 + pSeed[i] * 2.0) + pPhase[i]);
+          const depthScale = clamp(8.6 / projOut.depth, 0.62, 1.45);
+          const boxFade = bt < 0.99 ? (i < BOX_HALO_A ? (0.58 + 0.42 * bt) : (0.28 + 0.72 * bt)) : 1.0;
+          const frontBoost = clamp(0.74 + (wz + 1.8) * 0.14, 0.56, 1.15);
+          const planetVolumeShade = tp > 0.5 ? plShade[i] : 1.0;
+
+          projSz[i] = pSize[i] * depthScale;
+          projAl[i] = clamp(pBright[i] * tw * boxFade * frontBoost * planetVolumeShade * PERF_ALPHA_BOOST, 0.06, 0.98);
+          projCl[i] = tp > 0.5 ? plCol[i] : treeCol[i];
+        }
+
+        function drawParticleSubset(minZ, maxZ, excludeBoxFront) {
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+          const bh = excludeBoxFront && state.boxHitBox ? state.boxHitBox : null;
+          for (let i = 0; i < MAIN_COUNT; i++) {
+            if (!projVis[i]) continue;
+            const z = projZ[i];
+            if (z < minZ || z >= maxZ) continue;
+            const sx = projX[i];
+            const sy = projY[i];
+            if (bh && Math.abs(sx - bh.cx) < bh.r * 0.92 && sy > bh.cy - bh.r * 0.56 && sy < bh.cy + bh.r * 0.72) {
+              continue;
+            }
+            const sz = projSz[i];
+            const al = projAl[i];
+            const col = projCl[i];
+
+            if (pHero[i]) {
+              const spIdx = col === 0 ? 0 : (col <= 2 ? 1 : (col <= 4 ? 2 : 3));
+              const d = sz * 4.5;
+              ctx.globalAlpha = al * 0.85;
+              ctx.drawImage(SPRITES[spIdx], sx - d * 0.5, sy - d * 0.5, d, d);
+              ctx.globalAlpha = 1;
+            } else {
+              ctx.fillStyle = `rgba(${PALETTE_RGB[col]},${al.toFixed(3)})`;
+              ctx.fillRect(sx - sz * 0.5, sy - sz * 0.5, sz, sz);
+            }
+          }
+          ctx.restore();
+        }
+
+        // 4. Prepare Album Sleeve Draw List (Act 2 Tree Hanging OR Act 3 Zero-Overlap Analytic Orbit)
+        state.albumHitBoxes = [];
+        const backSleeves = [];
+        const frontSleeves = [];
+        let heroPlanetAlbum = null;
+
+        const treeVis = bt * (1 - tp);
+        const planetVis = tp;
+
+        if (treeVis > 0.04) {
+          for (let idx = 0; idx < albums.length; idx++) {
+            const slot = TREE_ALBUM_SLOTS[idx];
+            const ang = slot.phi + treeAutoYaw;
+            const boughR = treeRadiusAt(slot.h);
+            const r = boughR + slot.rOut;
+            const anchorY = TREE_BASE_Y + slot.h * TREE_HEIGHT + 0.46;
+            const sleeveY = TREE_BASE_Y + slot.h * TREE_HEIGHT - 0.14;
+            const sway = Math.sin(t * 1.25 + idx * 1.15) * 0.028;
+
+            const ax = Math.sin(ang) * (boughR * 0.96);
+            const az = Math.cos(ang) * (boughR * 0.96);
+            const sx3 = Math.sin(ang + sway) * r;
+            const sz3 = Math.cos(ang + sway) * r;
+
+            const pSleeve = { sx: 0, sy: 0, depth: 0, scale: 0 };
+            const pAnchor = { sx: 0, sy: 0, depth: 0, scale: 0 };
+            if (!project(sx3, sleeveY, sz3, pSleeve) || !project(ax, anchorY, az, pAnchor)) continue;
+
+            const isFront = sz3 >= 0;
+            const frontFactor = clamp((sz3 + 1.4) / 2.8, 0, 1);
+            const coverSize = clamp(pSleeve.scale * 0.42 * (isFront ? (0.94 + frontFactor * 0.14) : 0.76), 24, 54);
+            const alpha = treeVis * (isFront ? (0.86 + frontFactor * 0.14) : (0.64 + frontFactor * 0.20));
+
+            const item = {
+              idx,
+              sx: pSleeve.sx,
+              sy: pSleeve.sy,
+              ax: pAnchor.sx,
+              ay: pAnchor.sy,
+              z: sz3,
+              depth: pSleeve.depth,
+              coverSize,
+              alpha,
+              tilt: sway * 1.4,
+              isTree: true,
+              isTreeBack: !isFront
+            };
+            if (isFront) frontSleeves.push(item);
+            else backSleeves.push(item);
+          }
+        }
+
+        if (planetVis > 0.04 && project(0, PLANET_CY, 0, projOut)) {
+          const pCX = projOut.sx;
+          const pCY = projOut.sy;
+          const pScale = projOut.scale;
+          const n = albums.length;
+
+          // Analytic tilted halo ellipse guaranteeing clean separation on 375x667, 390x844, and generous 1.35x presence on 1280x800!
+          const orbitScreenRx = paramOg
+            ? Math.min(W * 0.29, pScale * 3.10)
+            : (curLayout.isWide
+              ? Math.min(W * 0.34, pScale * 3.10)
+              : (curLayout.isCompact ? Math.min(W * 0.378, pScale * 2.15) : Math.min(W * 0.382, pScale * 2.02)));
+
+          const orbitScreenRy = paramOg
+            ? Math.min(H * 0.175, pScale * 1.32)
+            : (curLayout.isWide
+              ? Math.min(H * 0.175, pScale * 1.48)
+              : (curLayout.isCompact ? Math.min(H * 0.118, pScale * 1.24) : Math.min(H * 0.120, pScale * 1.30)));
+
+          const rollRad = 7.5 * Math.PI / 180;
+          const cosR = Math.cos(rollRad);
+          const sinR = Math.sin(rollRad);
+
+          // Responsive front-center hero vinyl placement
+          let heroSize, heroY;
+          if (paramOg) {
+            heroSize = 136;
+            heroY = H * 0.588;
+          } else if (curLayout.isWide) {
+            heroSize = Math.min(186, H * 0.232);
+            heroY = Math.min(H * 0.578, H - 308);
+          } else if (curLayout.isCompact) {
+            heroSize = 104;
+            heroY = Math.min(H * 0.560, H - 270);
+          } else {
+            heroSize = Math.min(132, W * 0.34);
+            heroY = Math.min(H * 0.590, H - 294);
+          }
+          const heroX = W * 0.5;
+
+          const baseCoverScale = curLayout.isWide ? 58 : (curLayout.isCompact ? 34 : 40);
+          const springPeek = state.focusVinylPeek * (isDeterministic ? 1 : easeOutBack(clamp(state.vinylSlideAge, 0, 1)));
+
+          for (let idx = 0; idx < n; idx++) {
+            let d = idx - state.orbitPos;
+            while (d > n * 0.5) d -= n;
+            while (d < -n * 0.5) d += n;
+
+            const absD = Math.abs(d);
+            const focus = clamp(1 - absD / 0.85, 0, 1);
+            const easedFocus = easeInOutCubic(focus);
+
+            const theta = (d / n) * Math.PI * 2;
+            const dx0 = Math.sin(theta) * orbitScreenRx;
+            const dy0 = Math.cos(theta) * orbitScreenRy;
+            const rx = dx0 * cosR - dy0 * sinR;
+            const ry = dx0 * sinR + dy0 * cosR;
+
+            const safeMargin = baseCoverScale * 0.72 + 12;
+            const orbSX = clamp(pCX + rx, safeMargin, W - safeMargin);
+            const orbSY = clamp(pCY + ry, curLayout.isCompact ? 84 : 104, heroY - heroSize * 0.86);
+            const orbZ = Math.cos(theta) * 1.6;
+            const depthFactor = clamp((orbZ + 1.6) / 3.2, 0, 1);
+
+            // Clear depth-of-field hierarchy: far back sleeves shrink & softly recede so hero vinyl owns the stage!
+            const baseOrbSize = baseCoverScale * (0.68 + depthFactor * 0.28);
+            const drawX = orbSX + (heroX - orbSX) * easedFocus;
+            const drawY = orbSY + (heroY - orbSY) * easedFocus;
+            const drawSize = baseOrbSize + (heroSize - baseOrbSize) * easedFocus;
+
+            const depthAlpha = 0.42 + depthFactor * 0.44;
+            const alpha = planetVis * (depthAlpha + (1 - depthAlpha) * easedFocus);
+            const recede = (1 - easedFocus) * clamp((1 - depthFactor) * 0.92, 0, 0.85);
+
+            const item = {
+              idx,
+              sx: drawX,
+              sy: drawY,
+              z: orbZ + easedFocus * 5.0,
+              depth: (8.6 - orbZ) - easedFocus * 5.0,
+              coverSize: drawSize,
+              alpha,
+              recede,
+              tilt: (1 - easedFocus) * Math.sin(theta) * -0.045,
+              isHero: easedFocus > 0.55,
+              vinylPeek: clamp(easedFocus * springPeek, 0, 1.06),
+              isTree: false
+            };
+
+            if (easedFocus > 0.55) {
+              heroPlanetAlbum = item;
+            } else if (orbZ >= 0) {
+              frontSleeves.push(item);
+            } else {
+              backSleeves.push(item);
+            }
+          }
+        }
+
+        backSleeves.sort((a, b) => b.depth - a.depth);
+        frontSleeves.sort((a, b) => b.depth - a.depth);
+
+        /* ---- PASS 1: Back Particles + Back Album Sleeves ---- */
+        drawParticleSubset(-100, 0, false);
+
+        for (let i = 0; i < backSleeves.length; i++) {
+          const s = backSleeves[i];
+          if (s.isTree) {
+            drawGoldFilament(s.ax, s.ay, s.sx, s.sy - s.coverSize * 0.52, t, s.idx, s.alpha * 0.78);
+          }
+          const hb = drawVintageSleeve(s.idx, s.sx, s.sy, s.coverSize, s.alpha, {
+            tilt: s.tilt,
+            brassPin: s.isTree,
+            isTreeBack: !!s.isTreeBack,
+            recede: s.recede || 0,
+            isHero: false
+          });
+          state.albumHitBoxes.push(hb);
+        }
+
+        /* ---- PASS 2: Core Volumetric Elements ---- */
+        if (bt < 0.98) {
+          drawGiftBox3D(t, 1 - bt, state.boxOpening ? state.boxOpenT : 0);
+        }
+
+        if (treeVis > 0.02) {
+          if (project(0, TREE_BASE_Y + TREE_HEIGHT * 0.36, 0, projOut)) {
+            ctx.save();
+            ctx.globalCompositeOperation = 'lighter';
+            const glowR = projOut.scale * 1.92;
+            const g = ctx.createRadialGradient(projOut.sx, projOut.sy, 4, projOut.sx, projOut.sy, glowR);
+            g.addColorStop(0.0, `rgba(246, 184, 92, ${(0.14 * treeVis).toFixed(3)})`);
+            g.addColorStop(0.55, `rgba(180, 92, 40, ${(0.06 * treeVis).toFixed(3)})`);
+            g.addColorStop(1.0, 'rgba(0,0,0,0)');
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.ellipse(projOut.sx, projOut.sy, glowR * 0.72, glowR * 1.25, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+          drawTreeRibbonCurve(treeAutoYaw, treeVis);
+        }
+
+        if (planetVis > 0.05 && project(0, PLANET_CY, 0, projOut)) {
+          const coreR = projOut.scale * 0.78;
+          ctx.save();
+          // Solid directional-lit 3D golden orb (sunlit upper-left amber heart -> warm bronze terminator)
+          const occ = ctx.createRadialGradient(
+            projOut.sx - coreR * 0.28, projOut.sy - coreR * 0.26, coreR * 0.04,
+            projOut.sx, projOut.sy, coreR * 1.01
+          );
+          occ.addColorStop(0.0, `rgba(255, 224, 152, ${(0.56 * planetVis).toFixed(3)})`);
+          occ.addColorStop(0.28, `rgba(196, 118, 46, ${(0.80 * planetVis).toFixed(3)})`);
+          occ.addColorStop(0.64, `rgba(74, 34, 16, ${(0.92 * planetVis).toFixed(3)})`);
+          occ.addColorStop(0.92, `rgba(28, 13, 10, ${(0.94 * planetVis).toFixed(3)})`);
+          occ.addColorStop(1.0, 'rgba(18, 9, 8, 0)');
+          ctx.fillStyle = occ;
+          ctx.beginPath();
+          ctx.arc(projOut.sx, projOut.sy, coreR * 1.01, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Warm golden inner volumetric sun-heart + atmospheric limb rim
+          ctx.globalCompositeOperation = 'lighter';
+          const heart = ctx.createRadialGradient(
+            projOut.sx - coreR * 0.22, projOut.sy - coreR * 0.20, 1,
+            projOut.sx - coreR * 0.10, projOut.sy - coreR * 0.10, coreR * 0.86
+          );
+          heart.addColorStop(0.0, `rgba(255, 240, 198, ${(0.42 * planetVis).toFixed(3)})`);
+          heart.addColorStop(0.42, `rgba(244, 178, 86, ${(0.22 * planetVis).toFixed(3)})`);
+          heart.addColorStop(1.0, 'rgba(232, 146, 62, 0)');
+          ctx.fillStyle = heart;
+          ctx.beginPath();
+          ctx.arc(projOut.sx, projOut.sy, coreR * 0.96, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.strokeStyle = `rgba(255, 226, 162, ${(0.28 * planetVis).toFixed(3)})`;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.arc(projOut.sx, projOut.sy, coreR * 0.94, 0, Math.PI * 2);
+          ctx.stroke();
+
+          const aura = ctx.createRadialGradient(projOut.sx, projOut.sy, coreR * 0.18, projOut.sx, projOut.sy, coreR * 2.05);
+          aura.addColorStop(0.0, `rgba(255, 228, 168, ${(0.26 * planetVis).toFixed(3)})`);
+          aura.addColorStop(0.45, `rgba(232, 152, 66, ${(0.11 * planetVis).toFixed(3)})`);
+          aura.addColorStop(1.0, 'rgba(232, 152, 66, 0)');
+          ctx.fillStyle = aura;
+          ctx.beginPath();
+          ctx.arc(projOut.sx, projOut.sy, coreR * 2.05, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Sleek incandescent diagonal sheen along the tilted Saturn ring
+          ctx.save();
+          ctx.translate(projOut.sx, projOut.sy);
+          ctx.rotate(-PLANET_TILT_Z);
+          const ringRx = projOut.scale * 2.52;
+          const ringRy = projOut.scale * 0.34;
+          const ringGlow = ctx.createRadialGradient(0, 0, ringRx * 0.44, 0, 0, ringRx * 1.06);
+          ringGlow.addColorStop(0.0, 'rgba(255, 236, 190, 0)');
+          ringGlow.addColorStop(0.28, `rgba(255, 232, 178, ${(0.16 * planetVis).toFixed(3)})`);
+          ringGlow.addColorStop(0.62, `rgba(242, 184, 96, ${(0.10 * planetVis).toFixed(3)})`);
+          ringGlow.addColorStop(1.0, 'rgba(242, 184, 96, 0)');
+          ctx.fillStyle = ringGlow;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, ringRx * 1.06, ringRy * 1.35, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          ctx.restore();
+        }
+
+        /* ---- PASS 3: Front Particles + Rising Hearth Embers ---- */
+        drawParticleSubset(0, 100, bt < 0.72);
+
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        for (let i = 0; i < EMBER_COUNT; i++) {
+          const cycle = (embY0[i] + t * embSpeed[i]) % 1.0;
+          const wy = FLOOR_Y + cycle * 5.2;
+          const wx = embX[i] + Math.sin(t * 0.9 + embPhase[i]) * embDrift[i];
+          const wz = embZ[i] + Math.cos(t * 0.75 + embPhase[i]) * embDrift[i];
+          if (!project(wx, wy, wz, projOut)) continue;
+          const fadeIn = clamp(cycle / 0.14, 0, 1);
+          const fadeOut = clamp((1 - cycle) / 0.28, 0, 1);
+          const flicker = 0.65 + 0.35 * Math.sin(t * 4.2 + embPhase[i]);
+          const alpha = fadeIn * fadeOut * flicker * 0.72;
+          if (alpha < 0.03) continue;
+          const d = embSize[i] * 3.8 * clamp(8.5 / projOut.depth, 0.6, 1.35);
+          ctx.globalAlpha = alpha;
+          ctx.drawImage(SPRITES[2], projOut.sx - d * 0.5, projOut.sy - d * 0.5, d, d);
+        }
+        ctx.restore();
+
+        /* ---- PASS 4: Tree-Top Star + Front Hanging / Orbiting Sleeves + Hero Vinyl Showcase ---- */
+        if (treeVis > 0.04) {
+          drawTreeTopStar(t, treeVis);
+        }
+
+        for (let i = 0; i < frontSleeves.length; i++) {
+          const s = frontSleeves[i];
+          if (s.isTree) {
+            drawGoldFilament(s.ax, s.ay, s.sx, s.sy - s.coverSize * 0.52, t, s.idx, s.alpha);
+          }
+          const hb = drawVintageSleeve(s.idx, s.sx, s.sy, s.coverSize, s.alpha, {
+            tilt: s.tilt,
+            brassPin: s.isTree,
+            recede: s.recede || 0,
+            isHero: false
+          });
+          state.albumHitBoxes.push(hb);
+        }
+
+        // Front-Center Magnified Vinyl Showcase (Signature 33rpm Peeking Glossy Record!)
+        if (heroPlanetAlbum) {
+          const s = heroPlanetAlbum;
+          // Gentle 33rpm-inspired visual spin in real time (paused cleanly on prefers-reduced-motion)
+          const spinRad = prefersReducedMotion ? 0.65 : t * 0.85;
+          const hb = drawVintageSleeve(s.idx, s.sx, s.sy, s.coverSize, s.alpha, {
+            tilt: 0,
+            brassPin: false,
+            isHero: true,
+            vinylPeek: s.vinylPeek,
+            vinylSpin: spinRad,
+            shimmerT: t
+          });
+          state.albumHitBoxes.push(hb);
+        }
+      }
+
+      /* ==============================================================
+       * 11. Animation Loop (60fps Live, Visibility-Aware, Reduced-Motion Safe)
+       * ============================================================== */
+      let lastTs = 0;
+      let rafId = 0;
+
+      function stepSimulation(dt) {
+        const motionScale = prefersReducedMotion ? 0.25 : 1.0;
+        state.time += dt * motionScale;
+
+        // 2.0s Gift box shiver -> burst -> rising golden fountain into Act 2 Tree
+        if (state.boxOpening) {
+          state.boxOpenT += dt;
+          if (state.boxOpenT >= 0.48 && state.stage === 'box') {
+            setStage('tree');
+          }
+          if (state.boxOpenT >= 2.0) {
+            state.boxOpening = false;
+          }
+        }
+
+        // Smooth 1.6s Tree <-> Planet morph and 1.55s Box -> Tree fountain
+        const boxRate = 1.0 / 1.55;
+        if (state.boxToTree < state.targetBoxToTree) {
+          state.boxToTree = Math.min(state.targetBoxToTree, state.boxToTree + dt * boxRate);
+        } else if (state.boxToTree > state.targetBoxToTree) {
+          state.boxToTree = Math.max(state.targetBoxToTree, state.boxToTree - dt * boxRate);
+        }
+
+        const morphRate = 1.0 / 1.60;
+        if (state.treeToPlanet < state.targetTreeToPlanet) {
+          state.treeToPlanet = Math.min(state.targetTreeToPlanet, state.treeToPlanet + dt * morphRate);
+        } else if (state.treeToPlanet > state.targetTreeToPlanet) {
+          state.treeToPlanet = Math.max(state.targetTreeToPlanet, state.treeToPlanet - dt * morphRate);
+        }
+
+        // Tree rotational inertia
+        if (Math.abs(state.treeYawVel) > 0.0002) {
+          state.treeUserYaw += state.treeYawVel * dt;
+          state.treeYawVel *= Math.pow(0.06, dt);
+        } else {
+          state.treeYawVel = 0;
+        }
+
+        // Shortest-arc planetary album orbit interpolation
+        const n = albums.length;
+        let diff = state.activeIndex - state.orbitPos;
+        while (diff > n * 0.5) diff -= n;
+        while (diff < -n * 0.5) diff += n;
+        if (Math.abs(diff) > 0.0008) {
+          state.orbitPos = (state.orbitPos + diff * Math.min(1, dt * 6.8) + n) % n;
+        } else {
+          state.orbitPos = state.activeIndex;
+        }
+
+        // Spring slide-out progress whenever active album settles into focus
+        const targetPeek = (state.stage === 'planet' && state.treeToPlanet > 0.60) ? 1 : 0;
+        state.focusVinylPeek += (targetPeek - state.focusVinylPeek) * Math.min(1, dt * 5.6);
+        if (state.vinylSlideAge < 1 && state.stage === 'planet') {
+          state.vinylSlideAge = Math.min(1, state.vinylSlideAge + dt * 2.1);
+        }
+
+        if (state.starBurstT >= 0) {
+          state.starBurstT += dt;
+          if (state.starBurstT > 1.25) state.starBurstT = -1;
+        }
+      }
+
+      function tick(ts) {
+        if (!lastTs) lastTs = ts;
+        const dt = Math.min((ts - lastTs) / 1000, 0.05);
+        lastTs = ts;
+        stepSimulation(dt);
+        renderFrame();
+        rafId = requestAnimationFrame(tick);
+      }
+
+      // Pause loop when tab is hidden (Impeccable Delight battery/perf rule)
+      document.addEventListener('visibilitychange', () => {
+        if (isDeterministic) return;
+        if (document.hidden) {
+          if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+        } else {
+          lastTs = 0;
+          if (!rafId) rafId = requestAnimationFrame(tick);
+        }
+      });
+
+      /* ==============================================================
+       * 12. Pointer, Touch & Keyboard Accessibility Interactions
+       * ============================================================== */
+      let pointerDown = false;
+      let startX = 0, startY = 0, lastX = 0;
+      let movedDist = 0;
+      let dragStartTs = 0;
+
+      canvas.addEventListener('pointerdown', (e) => {
+        pointerDown = true;
+        startX = lastX = e.clientX;
+        startY = e.clientY;
+        movedDist = 0;
+        dragStartTs = performance.now();
+        state.treeYawVel = 0;
+        if (canvas.setPointerCapture) {
+          try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (!pointerDown) return;
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - startY;
+        movedDist = Math.max(movedDist, Math.hypot(e.clientX - startX, dy));
+        lastX = e.clientX;
+
+        if (state.stage === 'tree') {
+          state.treeUserYaw += dx * 0.0085;
+          state.treeYawVel = dx * 0.36;
+        }
+      });
+
+      function handleTap(x, y) {
+        if (state.stage === 'box') {
+          if (state.boxHitBox) {
+            const dist = Math.hypot(x - state.boxHitBox.cx, y - state.boxHitBox.cy);
+            if (dist <= state.boxHitBox.r * 1.28) {
+              triggerOpenGiftBox();
+              return;
+            }
+          }
+          if (y > H * 0.22 && y < H * 0.78) {
+            triggerOpenGiftBox();
+          }
+          return;
+        }
+
+        if (state.stage === 'tree') {
+          if (state.starHitBox) {
+            const dStar = Math.hypot(x - state.starHitBox.cx, y - state.starHitBox.cy);
+            if (dStar <= state.starHitBox.r) {
+              if (HAS_LETTER) openLetterModal();
+              else state.starBurstT = 0;
+              return;
+            }
+          }
+          for (let i = state.albumHitBoxes.length - 1; i >= 0; i--) {
+            const b = state.albumHitBoxes[i];
+            if (x >= b.x - 8 && x <= b.x + b.w + 8 && y >= b.y - 8 && y <= b.y + b.h + 8) {
+              openAlbumModal(b.idx);
+              return;
+            }
+          }
+          return;
+        }
+
+        if (state.stage === 'planet') {
+          for (let i = state.albumHitBoxes.length - 1; i >= 0; i--) {
+            const b = state.albumHitBoxes[i];
+            if (x >= b.x - 8 && x <= b.x + b.w + 8 && y >= b.y - 8 && y <= b.y + b.h + 8) {
+              if (b.idx === state.activeIndex) {
+                openAlbumModal(b.idx);
+              } else {
+                selectPlanetAlbum(b.idx);
+              }
+              return;
+            }
+          }
+        }
+      }
+
+      canvas.addEventListener('pointerup', (e) => {
+        if (!pointerDown) return;
+        pointerDown = false;
+        const totalDx = e.clientX - startX;
+        const elapsed = performance.now() - dragStartTs;
+
+        if (movedDist < 12 && elapsed < 450) {
+          handleTap(e.clientX, e.clientY);
+        } else if (state.stage === 'planet' && Math.abs(totalDx) > 34) {
+          stepPlanetAlbum(totalDx < 0 ? 1 : -1);
+        }
+      });
+
+      canvas.addEventListener('pointercancel', () => {
+        pointerDown = false;
+      });
+
+      // Keyboard accessibility: ESC closes modals, Left/Right steps albums
+      window.addEventListener('keydown', (e) => {
+        const albumOpen = $('albumModal').classList.contains('is-open');
+        const letterOpen = $('letterModal').classList.contains('is-open');
+        if (e.key === 'Escape') {
+          if (albumOpen) closeAlbumModal();
+          if (letterOpen) closeLetterModal();
+        } else if (e.key === 'ArrowLeft') {
+          if (albumOpen) openAlbumModal(state.modalAlbumIdx - 1);
+          else if (state.stage === 'planet') stepPlanetAlbum(-1);
+        } else if (e.key === 'ArrowRight') {
+          if (albumOpen) openAlbumModal(state.modalAlbumIdx + 1);
+          else if (state.stage === 'planet') stepPlanetAlbum(1);
+        }
+      });
+
+      // Wire DOM Controls
+      $('openBoxBtn').addEventListener('click', triggerOpenGiftBox);
+      $('toPlanetBtn').addEventListener('click', () => setStage('planet'));
+      $('toTreeBtn').addEventListener('click', () => setStage('tree'));
+      $('prevAlbumBtn').addEventListener('click', () => stepPlanetAlbum(-1));
+      $('nextAlbumBtn').addEventListener('click', () => stepPlanetAlbum(1));
+      $('musicBtn').addEventListener('click', toggleMusic);
+
+      $('closeAlbumModal').addEventListener('click', closeAlbumModal);
+      $('albumModal').addEventListener('click', (e) => {
+        if (e.target === $('albumModal')) closeAlbumModal();
+      });
+      $('modalPrevBtn').addEventListener('click', () => openAlbumModal(state.modalAlbumIdx - 1));
+      $('modalNextBtn').addEventListener('click', () => openAlbumModal(state.modalAlbumIdx + 1));
+
+      $('closeLetterModal').addEventListener('click', closeLetterModal);
+      $('letterModal').addEventListener('click', (e) => {
+        if (e.target === $('letterModal')) closeLetterModal();
+      });
+
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        if (isDeterministic) renderFrame();
+      });
+
+      /* ==============================================================
+       * 13. Bootstrap: Synchronous First Paint + Self-Contained Asset Load
+       * ============================================================== */
+      buildOrbitDots();
+      syncPlanetHUD(false);
+      syncMusicUI();
+
+      if (paramDetail) {
+        openAlbumModal(state.activeIndex);
+      }
+
+      // Synchronous first paint immediately!
+      renderFrame();
+
+      function loadAlbumAssets() {
+        const fetchPromise = fetch('./covers/albums.json')
+          .then((r) => (r.ok ? r.json() : null))
+          .then((data) => {
+            if (Array.isArray(data) && data.length > 0) {
+              albums = data.slice(0, 8);
+              buildOrbitDots();
+              syncPlanetHUD(false);
+              if (paramDetail) openAlbumModal(state.activeIndex);
+            }
+          })
+          .catch(() => {});
+
+        fetchPromise.finally(() => {
+          let settled = 0;
+          const total = albums.length;
+          const checkDone = () => {
+            if (isDeterministic) renderFrame();
+            if (settled >= total) {
+              const finish = () => {
+                if (isDeterministic) renderFrame();
+                if (readyResolve) readyResolve(true);
+              };
+              if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(finish).catch(finish);
+              } else {
+                finish();
+              }
+            }
+          };
+
+          albums.forEach((al, idx) => {
+            const img = new Image();
+            img.decoding = 'async';
+            img.onload = () => {
+              coverImages[idx] = img;
+              settled++;
+              checkDone();
+            };
+            img.onerror = () => {
+              settled++;
+              checkDone();
+            };
+            img.src = `./covers/${al.file}`;
+          });
+        });
+      }
+
+      loadAlbumAssets();
+
+      if (!isDeterministic) {
+        rafId = requestAnimationFrame(tick);
+      }
+    })();
+  </script>
+</body>
+</html>

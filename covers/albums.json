@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "file": "01.jpg",
+    "title": "赵小雷",
+    "year": "2011",
+    "type": "专辑",
+    "defaultCaption": "一把吉他，唱完那些年走过的街巷。"
+  },
+  {
+    "id": 2,
+    "file": "02.jpg",
+    "title": "吉姆餐厅",
+    "year": "2014",
+    "type": "专辑",
+    "defaultCaption": "夜色慢下来，门廊亮着一盏暖灯。"
+  },
+  {
+    "id": 3,
+    "file": "03.jpg",
+    "title": "无法长大",
+    "year": "2016",
+    "type": "专辑",
+    "defaultCaption": "世界很大，仍留着一点少年的天真。"
+  },
+  {
+    "id": 4,
+    "file": "04.jpg",
+    "title": "署前街少年",
+    "year": "2022",
+    "type": "专辑",
+    "defaultCaption": "巷口风声依旧，记得那些发光的旧时光。"
+  },
+  {
+    "id": 5,
+    "file": "05.jpg",
+    "title": "再也不会去丽江",
+    "year": "2015",
+    "type": "单曲",
+    "defaultCaption": "旧风景留在远方，风吹过依然清朗。"
+  },
+  {
+    "id": 6,
+    "file": "06.jpg",
+    "title": "静下来",
+    "year": "2017",
+    "type": "单曲",
+    "defaultCaption": "忙完这一年，今夜听首歌静下来。"
+  },
+  {
+    "id": 7,
+    "file": "07.jpg",
+    "title": "彩虹下面",
+    "year": "2018",
+    "type": "单曲",
+    "defaultCaption": "愿接下来的日子，晴朗自在，顺风顺水。"
+  },
+  {
+    "id": 8,
+    "file": "08.jpg",
+    "title": "小人物",
+    "year": "2019",
+    "type": "单曲",
+    "defaultCaption": "平凡的日常里，也有闪亮的瞬间。"
+  }
+]
